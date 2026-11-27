@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="dark scroll-smooth" style="background-color: #000000; color: #FFFFFF;">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
     <title>About Oxyomics | Decode the Biology</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -30,33 +31,47 @@
             }
         }
     </script>
-    <style>
+        <style>
+        :root {
+            color-scheme: dark;
+        }
+        html {
+            background-color: #000000 !important;
+            color: #FFFFFF !important;
+        }
         body {
-            background-color: #FFFFFF;
-            color: #0B132B;
-            font-family: 'Inter', sans-serif;
+            background-color: #000000 !important;
+            color: #FFFFFF !important;
+            font-family: 'Inter', sans-serif !important;
             overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: rgba(0, 0, 0, 0.95) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+        }
+        footer#footer {
+            background-color: #000000 !important;
+            border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+            color: #9CA3AF !important;
         }
     </style>
 </head>
-<body class="bg-white min-h-screen flex flex-col antialiased text-brand-navy">
+<body class="bg-black min-h-screen flex flex-col antialiased text-white selection:bg-brand-cyan selection:text-black" style="background-color: #000000; color: #FFFFFF;">
 
     <!-- Header / Navbar -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100 transition-all">
-        <div class="max-w-7xl mx-auto px-6 sm:px-10 h-20 flex items-center justify-between">
+    <header class="sticky top-0 z-40 bg-black/95 backdrop-blur-md border-b border-white/10 transition-all" style="background-color: rgba(0, 0, 0, 0.95);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between">
             
             <!-- Brand Logo: Oxyomics -->
             <a href="index.html" class="flex items-center group">
-                <img src="assets/oxyomics-transparent.png" alt="Oxyomics Logo" class="h-9 sm:h-11 w-auto object-contain transition-transform group-hover:scale-[1.02]">
+                <img src="assets/oxyomics-dark-theme.png" alt="Oxyomics Logo" class="h-7 sm:h-9 md:h-10 w-auto object-contain transition-transform group-hover:scale-[1.02]">
             </a>
 
             <!-- Navigation Links & WhatsApp Phone -->
             <div class="flex items-center gap-6 sm:gap-10">
-                <nav class="flex items-center gap-6 sm:gap-8 text-sm font-semibold tracking-wide text-gray-700">
-                    <a href="index.html" class="hover:text-brand-cyan transition-colors">HOME</a>
-                    <a href="systems.html" class="hover:text-brand-cyan transition-colors">SYSTEM</a>
-                    <a href="about.html" class="text-brand-cyan font-bold transition-colors">ABOUT</a>
-                </nav>
+
 
                 <a href="https://wa.me/919845727711?text=Hello%20Oxyomics%2C%20I%20would%20like%20to%20talk%20with%20your%20team." target="_blank" rel="noopener noreferrer" class="hidden sm:flex items-center gap-2 text-sm font-semibold text-brand-cyan hover:text-sky-700 transition-colors">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-brand-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -70,16 +85,16 @@
     </header>
 
     <!-- Main Content Area (Clean centered minimalist layout matching screenshot) -->
-    <main class="flex-grow flex items-center justify-center px-6 py-24 sm:py-32">
+    <main class="flex-grow flex items-center justify-center px-4 sm:px-6 py-16 sm:py-28 md:py-36">
         <div class="max-w-3xl mx-auto text-center">
             
             <!-- Heading -->
-            <h1 class="text-4xl sm:text-5xl font-extrabold text-brand-navy tracking-tight mb-8">
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight mb-6 sm:mb-8 break-words">
                 About Oxyomics
             </h1>
 
             <!-- Paragraph -->
-            <p class="text-gray-500 font-normal text-base sm:text-lg md:text-xl leading-relaxed mb-12 max-w-2xl mx-auto">
+            <p class="text-gray-300 font-normal text-sm sm:text-base md:text-lg lg:text-xl leading-relaxed mb-8 sm:mb-12 max-w-2xl mx-auto">
                 We are pushing the boundaries of biological discovery. Headquartered in India and Singapore, our mission is to empower researchers with next-generation sequencing tools that are faster, smarter, and beautifully designed.
             </p>
 
@@ -97,14 +112,14 @@
     </main>
 
     <!-- Footer -->
-    <footer id="footer" class="bg-white border-t border-gray-100 py-16 px-6 sm:px-10 text-gray-500 text-sm mt-auto">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-10 mb-12">
+    <footer id="footer" class="bg-black border-t border-white/10 py-12 sm:py-16 px-4 sm:px-6 lg:px-10 text-gray-400 text-sm mt-auto" style="background-color: #000000;">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-8 sm:gap-10 mb-8 sm:mb-12">
             
             <!-- Left Branding & Info -->
             <div class="max-w-md">
                 <div class="flex items-center mb-4">
                     <a href="index.html">
-                        <img src="assets/oxyomics-transparent.png" alt="Oxyomics" class="h-8 sm:h-9 w-auto object-contain">
+                        <img src="assets/oxyomics-dark-theme.png" alt="Oxyomics" class="h-8 sm:h-9 w-auto object-contain">
                     </a>
                 </div>
                 <p class="text-gray-500 text-sm leading-relaxed mb-4">
@@ -116,14 +131,14 @@
                 </p>
             </div>
 
-            <!-- Right: Sequencing Systems flush aligned with bottom privacy links -->
-            <div class="md:text-right">
-                <h5 class="text-xs font-bold uppercase tracking-wider text-brand-navy mb-4">Sequencing Systems</h5>
-                <ul class="space-y-2 text-xs md:text-right">
-                    <li><a href="https://wa.me/919845727711?text=I%27m%20here%20to%20give%20an%20inquiry%20about%20Prime" target="_blank" rel="noopener noreferrer" class="hover:text-brand-cyan transition-colors">Prime (Mid-Throughput)</a></li>
-                    <li><a href="https://wa.me/919845727711?text=I%27m%20here%20to%20give%20an%20inquiry%20about%20Spark" target="_blank" rel="noopener noreferrer" class="hover:text-brand-cyan transition-colors">Spark (Targeted)</a></li>
-                    <li><a href="https://wa.me/919845727711?text=I%27m%20here%20to%20give%20an%20inquiry%20about%20Titan" target="_blank" rel="noopener noreferrer" class="hover:text-brand-cyan transition-colors">Titan (Population Scale)</a></li>
-                    <li><a href="https://wa.me/919845727711?text=I%27m%20here%20to%20give%20an%20inquiry%20about%20Spatial%20MapKit" target="_blank" rel="noopener noreferrer" class="hover:text-brand-cyan transition-colors">Spatial MapKit</a></li>
+            <!-- Right: Single-Cell & Spatial Omics Navigation -->
+            <div class="text-left md:text-right w-full md:w-auto">
+                <h5 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Single-Cell &amp; Spatial Omics</h5>
+                <ul class="space-y-2 text-xs text-left md:text-right">
+                    <li><a href="#single-cell-spatial" class="hover:text-brand-cyan transition-colors">Single-Cell Transcriptomics</a></li>
+                    <li><a href="#single-cell-spatial" class="hover:text-brand-cyan transition-colors">Spatial In-Situ Profiling</a></li>
+                    <li><a href="#single-cell-spatial" class="hover:text-brand-cyan transition-colors">Epigenomics &amp; Multi-Omics</a></li>
+                    <li><a href="#single-cell-spatial" class="hover:text-brand-cyan transition-colors">Computational Biology &amp; AI</a></li>
                     <li class="pt-2 text-xs font-semibold text-brand-cyan">
                         <a href="https://wa.me/919845727711" target="_blank" rel="noopener noreferrer">+91 9845727711</a>
                     </li>
@@ -132,11 +147,11 @@
 
         </div>
 
-        <div class="max-w-7xl mx-auto pt-8 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 gap-4">
+        <div class="max-w-7xl mx-auto pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 gap-4">
             <div>
                 © 2026 Oxyomics Platforms. All rights reserved.
             </div>
-            <div class="flex gap-6 sm:justify-end">
+            <div class="flex flex-wrap gap-4 sm:gap-6 justify-center sm:justify-end">
                 <a href="#" class="hover:underline">Privacy Policy</a>
                 <a href="#" class="hover:underline">Terms of Use</a>
                 <a href="https://wa.me/919845727711" target="_blank" rel="noopener noreferrer" class="hover:underline">Contact Us</a>
