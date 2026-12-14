@@ -1,0 +1,3133 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oxyomics — Advancing Access to Scientific Innovation</title>
+  <meta name="description" content="Oxyomics bridges next-generation genomics, clinical diagnostics, and automated life-sciences technologies—from DNA foundation to biological expression." />
+
+  <!-- Google Fonts: Manrope (Brand Variable Font) & JetBrains Mono (Instrument Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            // P1 Primary Brand Palette
+            mineral: {
+              950: '#041A18',
+              900: '#072C28',
+              800: '#0E5B54', // Mineral Teal (Primary)
+              700: '#12766D',
+              600: '#16978A', // Teal (Primary)
+              500: '#1FB5A6',
+            },
+            chartreuse: {
+              300: '#E5FA9E', // Soft Lime Tint
+              400: '#D4F765',
+              500: '#C6F33D', // Chartreuse (Primary)
+              600: '#C4F52D', // Electric Lime Accent
+            },
+            ivory: {
+              50: '#FCFBF8',
+              100: '#F6F4EE', // Ivory (Primary)
+              200: '#E7E4DA',
+            },
+            // P1 Secondary Support Palette
+            ink: {
+              950: '#0D1418',
+              900: '#172126', // Ink (Secondary)
+              700: '#2E3A40',
+            },
+            stone: {
+              500: '#59605E', // Stone (Secondary)
+              400: '#7B8481',
+            },
+            mist: {
+              100: '#F2F3EF', // Mist (Secondary)
+              200: '#E3E6DF',
+            }
+          },
+          fontFamily: {
+            sans: ['"Manrope"', 'system-ui', 'sans-serif'],
+            display: ['"Manrope"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          boxShadow: {
+            'glow-teal': '0 0 36px rgba(22, 151, 138, 0.28)',
+            'glow-lime': '0 0 26px rgba(198, 243, 61, 0.36)',
+            'card-soft': '0 14px 40px -14px rgba(23, 33, 38, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --mineral-teal: #0E5B54;
+      --teal: #16978A;
+      --chartreuse: #C6F33D;
+      --ivory: #F6F4EE;
+      --ink: #172126;
+      --stone: #59605E;
+      --lime-tint: #E5FA9E;
+      --mist: #F2F3EF;
+    }
+
+    body {
+      background-color: var(--ivory);
+      color: var(--ink);
+      overflow-x: hidden;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+
+    /* Offset anchor scroll for fixed 80px navbar */
+    main section[id] {
+      scroll-margin-top: 5rem;
+    }
+
+    /* Top Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 100;
+      background: linear-gradient(90deg, #0E5B54 0%, #16978A 45%, #C6F33D 100%);
+      box-shadow: 0 0 12px rgba(198, 243, 61, 0.65);
+      transition: width 0.08s linear;
+    }
+
+    /* Frosted Glass Navigation & Telemetry HUD */
+    .glass-nav {
+      background: rgba(13, 20, 24, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(22, 151, 138, 0.25);
+    }
+
+    .glass-telemetry {
+      background: linear-gradient(145deg, rgba(14, 91, 84, 0.44) 0%, rgba(13, 20, 24, 0.88) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(22, 151, 138, 0.4);
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, box-shadow 0.3s ease;
+    }
+
+    /* Brand Graphic Language: Soft Silk Wave Mesh Backgrounds */
+    .bg-silk-light {
+      background-color: #F6F4EE;
+      background-image:
+        radial-gradient(at 8% 12%, rgba(22, 151, 138, 0.10) 0px, transparent 48%),
+        radial-gradient(at 92% 88%, rgba(198, 243, 61, 0.16) 0px, transparent 46%),
+        radial-gradient(rgba(14, 91, 84, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px;
+    }
+
+    .bg-silk-dark {
+      background-color: #0D1418;
+      background-image:
+        radial-gradient(at 15% 20%, rgba(14, 91, 84, 0.36) 0px, transparent 52%),
+        radial-gradient(at 85% 80%, rgba(198, 243, 61, 0.14) 0px, transparent 48%),
+        radial-gradient(rgba(198, 243, 61, 0.10) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 34px 34px;
+    }
+
+    /* Cursor-Tracking Spotlight Glow */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(198, 243, 61, 0.14),
+        rgba(22, 151, 138, 0.09) 42%,
+        transparent 72%
+      );
+      z-index: 1;
+    }
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Route B Logo Breathing & Node Stagger */
+    @keyframes logoBreathe {
+      0%, 100% { filter: drop-shadow(0 0 4px rgba(198, 243, 61, 0.2)); }
+      50% { filter: drop-shadow(0 0 10px rgba(198, 243, 61, 0.5)); }
+    }
+    .logo-breathe {
+      animation: logoBreathe 3.8s ease-in-out infinite;
+    }
+    .logo-node {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+    }
+    .group:hover .logo-node-1 { transform: scale(1.06); transition-delay: 0ms; }
+    .group:hover .logo-node-4 { transform: scale(1.1); transition-delay: 90ms; }
+
+    /* Interactive Story Logo Highlighting */
+    .story-cluster {
+      cursor: pointer;
+      transition: opacity 0.3s ease, filter 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .story-cluster.dimmed {
+      opacity: 0.32;
+    }
+    .story-cluster.active-dna {
+      filter: drop-shadow(0 0 18px rgba(22, 151, 138, 0.7));
+      transform: scale(1.04);
+    }
+    .story-cluster.active-rna {
+      filter: drop-shadow(0 0 18px rgba(198, 243, 61, 0.78));
+      transform: scale(1.05);
+    }
+
+    /* Scroll Reveal Choreography */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      filter: blur(4px);
+      transition:
+        opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform, filter;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    /* Active Nav Scroll-Spy Indicator */
+    .nav-link {
+      position: relative;
+      padding: 4px 0;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0%;
+      height: 2px;
+      background: #C6F33D;
+      border-radius: 999px;
+      transition: width 0.28s ease;
+    }
+    .nav-link.active-nav,
+    .nav-link:hover {
+      color: #C6F33D;
+    }
+    .nav-link.active-nav::after {
+      width: 100%;
+    }
+
+    /* Shimmer Status Text */
+    @keyframes statusShimmer {
+      0%, 100% { opacity: 0.78; }
+      50% { opacity: 1; text-shadow: 0 0 10px rgba(198, 243, 61, 0.65); }
+    }
+    .status-shimmer {
+      animation: statusShimmer 2.4s ease-in-out infinite;
+    }
+
+    /* Dual-Row Infinite OEM Marquee */
+    @keyframes marqueeLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes marqueeRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+    .marquee-track-left {
+      display: flex;
+      width: max-content;
+      animation: marqueeLeft 34s linear infinite;
+    }
+    .marquee-track-right {
+      display: flex;
+      width: max-content;
+      animation: marqueeRight 38s linear infinite;
+    }
+    .marquee-wrapper:hover .marquee-track-left,
+    .marquee-wrapper:hover .marquee-track-right {
+      animation-play-state: paused;
+    }
+
+    /* Pillar Micro-Animations */
+    @keyframes dnaFloat {
+      0%, 100% { transform: scaleX(1); opacity: 0.85; }
+      50% { transform: scaleX(0.45); opacity: 1; }
+    }
+    .dna-rung {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: dnaFloat 2.8s ease-in-out infinite;
+    }
+
+    @keyframes qpcrDraw {
+      0% { stroke-dashoffset: 220; }
+      65%, 100% { stroke-dashoffset: 0; }
+    }
+    .qpcr-curve {
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      animation: qpcrDraw 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes dropFlow {
+      0% { transform: translateY(-10px); opacity: 0; }
+      25% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateY(34px); opacity: 0; }
+    }
+    .micro-drop {
+      animation: dropFlow 2.1s ease-in infinite;
+    }
+
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -48; }
+    }
+    .pipeline-flow {
+      stroke-dasharray: 8 8;
+      animation: dashFlow 1.4s linear infinite;
+    }
+
+    /* Reduced Motion Accessibility Guard */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0D1418; }
+    ::-webkit-scrollbar-thumb { background: #16978A; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C6F33D; }
+
+    /* Hide scrollbar for clean horizontal tab strips on narrow mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-chartreuse-500 selection:text-ink-900">
+
+  <!-- Top Viewport Scroll-Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ===================================================================== -->
+  <!-- STICKY FROSTED-GLASS NAVIGATION                                       -->
+  <!-- ===================================================================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Route B: Refined Organic Interconnected 3-Teal + 2-Chartreuse Symbol -->
+        <a href="#home" class="flex items-center gap-3 group focus:outline-none" aria-label="Oxyomics Home">
+          <svg class="w-10 h-10 logo-breathe" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Oxyomics Route B Central Dogma Symbol">
+            <defs>
+              <linearGradient id="navTealGrad" x1="8" y1="6" x2="36" y2="58" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#16978A" />
+                <stop offset="55%" stop-color="#0E5B54" />
+                <stop offset="100%" stop-color="#073D38" />
+              </linearGradient>
+              <linearGradient id="navLimeGrad" x1="34" y1="16" x2="58" y2="52" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#D4F765" />
+                <stop offset="55%" stop-color="#C6F33D" />
+                <stop offset="100%" stop-color="#A8DF1A" />
+              </linearGradient>
+            </defs>
+            <!-- 3 Interconnected Mineral Teal Squares (DNA / Biological Foundation) -->
+            <path class="logo-node logo-node-1" d="M12 6 H22 C25.3 6 28 8.7 28 12 V18 C28 21.5 29.8 23 33 23 H34 C37.3 23 40 25.7 40 29 V34 C40 37.3 37.3 40 34 40 H32 C28.5 40 27 42 27 45.5 V52 C27 55.3 24.3 58 21 58 H11 C7.7 58 5 55.3 5 52 V45 C5 41.7 7.7 39 11 39 H17 C20.5 39 22 37 22 33.5 V29.5 C22 26 20.5 24 17 24 H12 C8.7 24 6 21.3 6 18 V12 C6 8.7 8.7 6 12 6 Z" fill="url(#navTealGrad)" />
+            <!-- 2 Interconnected Chartreuse Squares (RNA & Protein / Biological Expression) -->
+            <path class="logo-node logo-node-4" d="M43 16 H52 C55.3 16 58 18.7 58 22 V32 C58 35.3 55.3 38 52 38 H47 C43.8 38 42.5 39.8 42.5 42.8 V47 C42.5 50.3 39.8 53 36.5 53 H33 C30.2 53 28 50.8 28 48 V45.5 C28 42.7 30.2 40.5 33 40.5 H35 C37.8 40.5 39.5 38.8 39.5 36 V22 C39.5 18.7 40.8 16 43 16 Z" fill="url(#navLimeGrad)" />
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-display font-bold text-xl tracking-tight text-white leading-none">Oxyomics</span>
+            <span class="font-mono text-[9.5px] tracking-[0.2em] text-chartreuse-500 font-semibold uppercase mt-1">Life Sciences · Diagnostics</span>
+          </div>
+        </a>
+
+        <!-- Desktop Scroll-Spy Navigation -->
+        <nav class="hidden xl:flex items-center gap-6 text-[13px] font-medium text-ivory-100/85" aria-label="Primary Navigation">
+          <a href="#home" data-section="home" class="nav-link active-nav transition-colors">Home</a>
+          <a href="#omics-story" data-section="omics-story" class="nav-link transition-colors">Omics System</a>
+          <a href="#what-we-do" data-section="what-we-do" class="nav-link transition-colors">Pillars</a>
+          <a href="#technologies" data-section="technologies" class="nav-link transition-colors">Technologies</a>
+          <a href="#partners" data-section="partners" class="nav-link transition-colors">Partners</a>
+          <a href="#applications" data-section="applications" class="nav-link transition-colors">Applications</a>
+          <a href="#why-oxyomics" data-section="why-oxyomics" class="nav-link transition-colors">Why Us</a>
+          <a href="#resources" data-section="resources" class="nav-link transition-colors">Knowledge</a>
+          <a href="#contact" data-section="contact" class="nav-link transition-colors">Contact</a>
+        </nav>
+
+        <!-- Primary CTA & Mobile Menu Toggle -->
+        <div class="flex items-center gap-3">
+          <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-chartreuse-500 text-ink-900 font-display font-semibold text-sm hover:bg-chartreuse-400 transition-all shadow-glow-lime">
+            <span>Request Quote</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+          </a>
+          <button id="mobile-menu-btn" type="button" class="xl:hidden p-2.5 rounded-xl text-ivory-100 hover:bg-mineral-800/70 border border-mineral-600/40 focus:outline-none cursor-pointer" aria-label="Toggle Mobile Menu" aria-expanded="false">
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Slide-Out Drawer -->
+    <div id="mobile-menu" class="xl:hidden hidden bg-ink-950/98 backdrop-blur-2xl border-b border-mineral-600/30">
+      <div class="px-5 py-5 space-y-1">
+        <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl text-ivory-100 hover:bg-mineral-800/60 font-medium">Home</a>
+        <a href="#omics-story" class="mobile-nav-link block px-4 py-3 rounded-xl text-ivory-100 hover:bg-mineral-800/60 font-medium">Central Dogma &amp; Omics System</a>
+        <a href="#what-we-do" class="mobile-nav-link block px-4 py-3 rounded-xl text-ivory-100 hover:bg-mineral-800/60 font-medium">What We Do</a>
+        <a href="#technologies" class="mobile-nav-link block px-4 py-3 rounded-xl text-ivory-100 hover:bg-mineral-800/60 font-medium">Featured Technologies</a>
+        <a href="#partners" class="mobile-nav-link block px-4 py-3 rounded-xl text-ivory-100 hover:bg-mineral-800/60 font-medium">Technology Partners</a>
+        <a href="#applications" class="mobile-nav-link block px-4 py-3 rounded-xl text-ivory-100 hover:bg-mineral-800/60 font-medium">Applications</a>
+        <a href="#why-oxyomics" class="mobile-nav-link block px-4 py-3 rounded-xl text-ivory-100 hover:bg-mineral-800/60 font-medium">Why Oxyomics</a>
+        <a href="#resources" class="mobile-nav-link block px-4 py-3 rounded-xl text-ivory-100 hover:bg-mineral-800/60 font-medium">Knowledge Centre</a>
+        <a href="#contact" class="mobile-nav-link mt-3 block text-center px-5 py-3.5 rounded-xl bg-chartreuse-500 text-ink-900 font-display font-bold">Request Quote</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================== -->
+    <!-- 1. HERO SECTION — 3D PARTICLE-WAVE GRAPHIC LANGUAGE + LIVE TELEMETRY  -->
+    <!-- ===================================================================== -->
+    <section id="home" class="relative min-h-screen flex flex-col justify-between pt-28 pb-10 overflow-hidden bg-gradient-to-br from-mineral-800 via-mineral-950 to-ink-950 text-white">
+      <!-- 60fps Brand Graphic Language: Flowing Luminous Particle Dot-Wave Canvas -->
+      <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-90"></canvas>
+
+      <!-- Ambient Brand Glows -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-[28rem] h-[28rem] rounded-full bg-chartreuse-500/15 blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-10 -left-24 w-[28rem] h-[28rem] rounded-full bg-mineral-600/25 blur-3xl"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full my-auto py-8">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left: Headline, Positioning & CTAs -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-ink-950/75 border border-mineral-600/50 backdrop-blur-md">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-chartreuse-500 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-chartreuse-500"></span>
+              </span>
+              <span class="font-mono text-[11px] font-semibold tracking-[0.2em] text-ivory-100 uppercase">DNA Foundation → Functional Expression</span>
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.6rem] font-semibold tracking-tight leading-[1.07] text-white">
+              Advancing Access to <br class="hidden sm:block" />
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-chartreuse-500 via-chartreuse-400 to-mineral-500 font-bold">Scientific Innovation.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-ivory-100/80 max-w-2xl leading-relaxed font-normal">
+              Oxyomics bridges next-generation genomics, clinical diagnostics, and automated life-sciences technologies—connecting the biological foundation of DNA to real-time functional insights.
+            </p>
+
+            <!-- Quick Omics Legend Pills -->
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <a href="#omics-story" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-mineral-800/80 border border-mineral-600/60 text-xs font-medium text-ivory-100 hover:border-chartreuse-500 transition-colors">
+                <span class="w-2 h-2 rounded-sm bg-mineral-600"></span>Genomics (DNA)
+              </a>
+              <a href="#omics-story" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-mineral-800/80 border border-mineral-600/60 text-xs font-medium text-ivory-100 hover:border-chartreuse-500 transition-colors">
+                <span class="w-2 h-2 rounded-sm bg-chartreuse-500"></span>Transcriptomics (RNA)
+              </a>
+              <a href="#omics-story" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-mineral-800/80 border border-mineral-600/60 text-xs font-medium text-ivory-100 hover:border-chartreuse-500 transition-colors">
+                <span class="w-2 h-2 rounded-sm bg-chartreuse-300"></span>Proteomics &amp; IVD
+              </a>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#technologies" class="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-chartreuse-500 hover:bg-chartreuse-400 text-ink-900 font-display font-bold text-sm sm:text-base transition-all shadow-glow-lime">
+                <span>Explore Technologies</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+              </a>
+              <a href="#contact" class="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-ink-950/70 hover:bg-mineral-800/80 text-white border border-mineral-600/50 hover:border-chartreuse-500/60 font-display font-semibold text-sm sm:text-base transition-all backdrop-blur-md">
+                <span>Partner With Us</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: LIVE 60FPS HARDWARE-GRADE INSTRUMENT MONITOR -->
+          <div class="lg:col-span-5" style="perspective: 1100px;">
+            <div id="telemetry-card" class="glass-telemetry spotlight-card rounded-3xl p-4 sm:p-5 shadow-glow-teal">
+              <!-- Instrument HUD Header -->
+              <div class="flex items-center justify-between border-b border-mineral-600/35 pb-3 mb-3.5 relative z-10 gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="relative flex h-2.5 w-2.5 shrink-0">
+                    <span id="telemetry-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-chartreuse-500 opacity-80"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-chartreuse-500"></span>
+                  </span>
+                  <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-ivory-100/90 font-semibold truncate">OXY-OS v4.2 TELEMETRY · LIVE</span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button id="telemetry-pause-btn" type="button" class="font-mono text-[10px] font-semibold px-2 py-1 rounded-md bg-ink-950/80 hover:bg-mineral-800/80 text-ivory-100/80 border border-mineral-600/40 transition-colors cursor-pointer" aria-label="Pause or Resume Live Telemetry">
+                    PAUSE
+                  </button>
+                  <span id="telemetry-badge" class="font-mono text-[11px] font-bold text-chartreuse-500 bg-ink-950/90 px-2.5 py-1 rounded-md border border-chartreuse-500/40">NGS-Q40</span>
+                </div>
+              </div>
+
+              <!-- Live 60fps Multi-Channel High-DPI Instrument Canvas -->
+              <div class="bg-[#041413] rounded-2xl p-3 border border-mineral-600/40 mb-3.5 relative z-10 overflow-hidden shadow-inner">
+                <div id="telemetry-legend" class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2 border-b border-mineral-600/20 font-mono text-[10px]">
+                  <div class="flex items-center gap-2.5">
+                    <span class="inline-flex items-center gap-1 text-chartreuse-500 font-bold"><span class="w-2 h-2 rounded-full bg-[#C6F33D]"></span>A</span>
+                    <span class="inline-flex items-center gap-1 text-mineral-500 font-bold"><span class="w-2 h-2 rounded-full bg-[#16978A]"></span>G</span>
+                    <span class="inline-flex items-center gap-1 text-sky-400 font-bold"><span class="w-2 h-2 rounded-full bg-[#38BDF8]"></span>C</span>
+                    <span class="inline-flex items-center gap-1 text-amber-400 font-bold"><span class="w-2 h-2 rounded-full bg-[#F59E0B]"></span>T</span>
+                  </div>
+                  <span id="telemetry-substatus" class="text-ivory-100/70">CYC 142/300 · Q30: 94.8%</span>
+                </div>
+
+                <div id="telemetry-canvas-wrap" class="w-full h-52 relative">
+                  <canvas id="telemetry-canvas" class="w-full h-full block rounded-lg"></canvas>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 text-[10px] font-mono mt-2.5 pt-2 border-t border-mineral-600/20">
+                  <span id="telemetry-cell" class="text-ivory-100/75 truncate">FLOW CELL A1-A4</span>
+                  <span id="telemetry-metric" class="text-chartreuse-500 font-semibold text-center truncate">DEPTH: 124X · 55.0°C</span>
+                  <span id="telemetry-status" class="text-ivory-100/85 text-right status-shimmer truncate">STATUS: OPTIMAL</span>
+                </div>
+              </div>
+
+              <!-- 3 Interactive Hardware Mode Switcher Tiles -->
+              <div class="grid grid-cols-3 gap-2.5 text-center relative z-10" id="telemetry-modes" role="tablist" aria-label="Telemetry Simulation Modes">
+                <button type="button" role="tab" aria-selected="true" data-mode="ngs" class="telemetry-mode-btn rounded-xl bg-ink-950/90 p-2.5 sm:p-3 border-2 border-chartreuse-500 shadow-glow-lime transition-all text-center cursor-pointer">
+                  <div class="text-chartreuse-500 font-display font-bold text-sm sm:text-base leading-tight">NGS</div>
+                  <div class="text-[10px] text-ivory-100/75 mt-0.5">Electropherogram</div>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-mode="ivd" class="telemetry-mode-btn rounded-xl bg-ink-950/60 p-2.5 sm:p-3 border border-mineral-600/35 hover:border-mineral-500 transition-all text-center cursor-pointer">
+                  <div class="text-ivory-100 font-display font-bold text-sm sm:text-base leading-tight">IVD</div>
+                  <div class="text-[10px] text-ivory-100/65 mt-0.5">Multiplex qPCR</div>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-mode="auto" class="telemetry-mode-btn rounded-xl bg-ink-950/60 p-2.5 sm:p-3 border border-mineral-600/35 hover:border-mineral-500 transition-all text-center cursor-pointer">
+                  <div class="text-ivory-100 font-display font-bold text-sm sm:text-base leading-tight">AUTO</div>
+                  <div class="text-[10px] text-ivory-100/65 mt-0.5">Pressure Pipetting</div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Counting KPI Strip -->
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mt-6">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 p-5 sm:p-6 rounded-2xl bg-ink-950/75 border border-mineral-600/35 backdrop-blur-md">
+          <div>
+            <div class="font-display text-2xl sm:text-3xl font-bold text-chartreuse-500"><span class="counter" data-target="15" data-decimals="0">0</span>+</div>
+            <div class="font-mono text-[11px] sm:text-xs text-ivory-100/75 mt-1 uppercase tracking-wider">Global OEM Partners</div>
+          </div>
+          <div>
+            <div class="font-display text-2xl sm:text-3xl font-bold text-white"><span class="counter" data-target="120" data-decimals="0">0</span>+</div>
+            <div class="font-mono text-[11px] sm:text-xs text-ivory-100/75 mt-1 uppercase tracking-wider">Labs Enabled</div>
+          </div>
+          <div>
+            <div class="font-display text-2xl sm:text-3xl font-bold text-chartreuse-500"><span class="counter" data-target="99.8" data-decimals="1">0</span>%</div>
+            <div class="font-mono text-[11px] sm:text-xs text-ivory-100/75 mt-1 uppercase tracking-wider">Uptime SLA</div>
+          </div>
+          <div>
+            <div class="font-display text-2xl sm:text-3xl font-bold text-white">&lt;<span class="counter" data-target="4" data-decimals="0">0</span>h</div>
+            <div class="font-mono text-[11px] sm:text-xs text-ivory-100/75 mt-1 uppercase tracking-wider">FAS Response Time</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SIGNATURE SECTION: CENTRAL DOGMA LOGO STORY & -OMICS COLOR SYSTEM     -->
+    <!-- ===================================================================== -->
+    <section id="omics-story" class="py-24 bg-white border-b border-mist-200 relative overflow-hidden">
+      <!-- Subtle Brand Silk Wave Accent -->
+      <svg class="pointer-events-none absolute top-0 right-0 w-[38rem] h-auto opacity-30" viewBox="0 0 600 280" fill="none">
+        <defs>
+          <linearGradient id="silkTop" x1="0" y1="0" x2="600" y2="280" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#16978A" stop-opacity="0.22" />
+            <stop offset="60%" stop-color="#C6F33D" stop-opacity="0.32" />
+            <stop offset="100%" stop-color="#F6F4EE" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path d="M40 0 C180 120, 340 20, 600 180 L600 0 Z" fill="url(#silkTop)" />
+      </svg>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="max-w-3xl mb-14 reveal">
+          <span class="font-mono inline-block text-xs font-bold tracking-[0.22em] uppercase text-mineral-600 mb-3">Brand Architecture · Central Dogma</span>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-ink-900 tracking-tight">
+            From Biological Foundation to Functional Expression
+          </h2>
+          <p class="mt-4 text-stone-500 text-base sm:text-lg leading-relaxed">
+            Our identity encodes the Central Dogma of molecular biology—and assigns intuitive color signatures across every <span class="font-semibold text-ink-900">-omics</span> discipline so researchers and clinicians navigate platforms instantly.
+          </p>
+        </div>
+
+        <!-- Interactive 2-Column Central Dogma Logo Story Explorer -->
+        <div class="grid lg:grid-cols-12 gap-8 items-center reveal">
+          <!-- Interactive Dissectible Route B Symbol -->
+          <div class="lg:col-span-5 bg-ink-900 rounded-3xl p-8 sm:p-10 text-white relative overflow-hidden border border-mineral-800/60 shadow-card-soft">
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-[11px] uppercase tracking-widest text-chartreuse-500 font-semibold">Interactive Symbol</span>
+              <span id="story-pill-badge" class="font-mono text-[10px] px-2.5 py-1 rounded-full bg-mineral-800 text-ivory-100 border border-mineral-600/50">Active: DNA Foundation</span>
+            </div>
+
+            <div class="flex items-center justify-center py-4">
+              <svg id="story-logo-svg" class="w-56 h-56 sm:w-64 sm:h-64" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive Central Dogma Symbol">
+                <defs>
+                  <linearGradient id="storyTeal" x1="16" y1="12" x2="72" y2="116" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#16978A" />
+                    <stop offset="55%" stop-color="#0E5B54" />
+                    <stop offset="100%" stop-color="#06332F" />
+                  </linearGradient>
+                  <linearGradient id="storyLime" x1="68" y1="32" x2="116" y2="104" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#E5FA9E" />
+                    <stop offset="45%" stop-color="#C6F33D" />
+                    <stop offset="100%" stop-color="#A8DF1A" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Cluster A: 3 Interconnected Mineral Teal Squares (DNA Foundation) -->
+                <g id="cluster-dna" class="story-cluster active-dna" tabindex="0" role="button" aria-label="Mineral Teal: 3 squares representing DNA and biological foundation">
+                  <path d="M24 12 H44 C50.6 12 56 17.4 56 24 V36 C56 43 59.6 46 66 46 H68 C74.6 46 80 51.4 80 58 V68 C80 74.6 74.6 80 68 80 H64 C57 80 54 84 54 91 V104 C54 110.6 48.6 116 42 116 H22 C15.4 116 10 110.6 10 104 V90 C10 83.4 15.4 78 22 78 H34 C41 78 44 74 44 67 V59 C44 52 41 48 34 48 H24 C17.4 48 12 42.6 12 36 V24 C12 17.4 17.4 12 24 12 Z" fill="url(#storyTeal)" />
+                  <circle cx="33" cy="30" r="3" fill="#E5FA9E" opacity="0.65" />
+                  <circle cx="62" cy="63" r="3" fill="#E5FA9E" opacity="0.65" />
+                  <circle cx="32" cy="97" r="3" fill="#E5FA9E" opacity="0.65" />
+                </g>
+
+                <!-- Cluster B: 2 Interconnected Chartreuse Squares (RNA & Protein Expression) -->
+                <g id="cluster-rna" class="story-cluster dimmed" tabindex="0" role="button" aria-label="Chartreuse: 2 squares representing RNA, transcription, translation, and protein expression">
+                  <path d="M86 32 H104 C110.6 32 116 37.4 116 44 V64 C116 70.6 110.6 76 104 76 H94 C87.6 76 85 79.6 85 85.6 V94 C85 100.6 79.6 106 73 106 H66 C60.4 106 56 101.6 56 96 V91 C56 85.4 60.4 81 66 81 H70 C75.6 81 79 77.6 79 72 V44 C79 37.4 81.6 32 86 32 Z" fill="url(#storyLime)" />
+                  <circle cx="98" cy="54" r="3.2" fill="#0E5B54" opacity="0.65" />
+                  <circle cx="70" cy="93" r="2.8" fill="#0E5B54" opacity="0.65" />
+                </g>
+              </svg>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 mt-4">
+              <button type="button" id="btn-story-dna" class="p-3 rounded-xl bg-mineral-800 border-2 border-mineral-500 text-left transition-all cursor-pointer">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="w-3 h-3 rounded-sm bg-mineral-600 border border-white/40"></span>
+                  <span class="font-mono text-[10px] font-bold uppercase text-ivory-100">3 Teal Squares</span>
+                </div>
+                <div class="text-xs font-semibold text-white">DNA · Foundation</div>
+              </button>
+              <button type="button" id="btn-story-rna" class="p-3 rounded-xl bg-ink-950/70 border border-mineral-600/35 hover:border-chartreuse-500/70 text-left transition-all cursor-pointer">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="w-3 h-3 rounded-sm bg-chartreuse-500"></span>
+                  <span class="font-mono text-[10px] font-bold uppercase text-chartreuse-500">2 Chartreuse</span>
+                </div>
+                <div class="text-xs font-semibold text-ivory-100/90">RNA · Expression</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Narrative & Central Dogma Flow Card -->
+          <div class="lg:col-span-7 space-y-6">
+            <div id="story-narrative-card" class="rounded-3xl p-8 bg-ivory-100 border border-ivory-200 transition-all">
+              <div class="flex items-center gap-3 mb-4">
+                <span id="story-swatch" class="w-4 h-4 rounded-md bg-mineral-800 shadow-sm"></span>
+                <span id="story-tag" class="font-mono text-xs font-bold uppercase tracking-widest text-mineral-800">Mineral Teal (#0E5B54) · 3 Interconnected Squares</span>
+              </div>
+              <h3 id="story-title" class="font-display text-2xl sm:text-3xl font-semibold text-ink-900 mb-3">
+                The Biological Foundation — Central Dogma &amp; DNA Structure
+              </h3>
+              <p id="story-desc" class="text-stone-500 text-sm sm:text-base leading-relaxed mb-6">
+                The three interconnected Mineral Teal nodes represent DNA, genetic information, molecular structure, and the foundational systems of life. They anchor every sequencing and diagnostic architecture Oxyomics delivers.
+              </p>
+
+              <!-- Visual Central Dogma Equation Strip -->
+              <div class="grid grid-cols-3 gap-3 p-4 rounded-2xl bg-white border border-mist-200 font-mono text-center">
+                <div id="dogma-step-1" class="p-3 rounded-xl bg-mineral-800 text-white transition-all">
+                  <div class="text-xs font-bold">DNA</div>
+                  <div class="text-[10px] opacity-80 mt-0.5">Foundation</div>
+                </div>
+                <div id="dogma-step-2" class="p-3 rounded-xl bg-mist-100 text-ink-900 transition-all">
+                  <div class="text-xs font-bold">RNA</div>
+                  <div class="text-[10px] text-stone-500 mt-0.5">Transcription</div>
+                </div>
+                <div id="dogma-step-3" class="p-3 rounded-xl bg-mist-100 text-ink-900 transition-all">
+                  <div class="text-xs font-bold">PROTEIN</div>
+                  <div class="text-[10px] text-stone-500 mt-0.5">Expression</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive -Omics Color-Coding System -->
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-mono text-xs font-bold uppercase tracking-wider text-ink-900">Color-Coded —Omics System</span>
+                <span class="text-xs text-stone-500">Click an -omics discipline to filter platforms</span>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-3" id="omics-color-grid">
+                <button type="button" onclick="jumpToTechFilter('Sequencing')" class="group text-left p-4 rounded-2xl bg-mist-100 hover:bg-white border border-mist-200 hover:border-mineral-800 transition-all flex items-start gap-3.5 cursor-pointer">
+                  <span class="w-10 h-10 rounded-xl bg-mineral-800 text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">DNA</span>
+                  <div>
+                    <div class="font-display font-semibold text-sm text-ink-900 group-hover:text-mineral-800">Genomics</div>
+                    <div class="text-xs text-stone-500 mt-0.5">Mineral Teal <span class="font-mono text-[10px]">#0E5B54</span> · WGS, Exomes &amp; Panels</div>
+                  </div>
+                </button>
+                <button type="button" onclick="jumpToTechFilter('Sequencing')" class="group text-left p-4 rounded-2xl bg-mist-100 hover:bg-white border border-mist-200 hover:border-mineral-600 transition-all flex items-start gap-3.5 cursor-pointer">
+                  <span class="w-10 h-10 rounded-xl bg-mineral-600 text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">EPI</span>
+                  <div>
+                    <div class="font-display font-semibold text-sm text-ink-900 group-hover:text-mineral-600">Epigenomics &amp; Spatial</div>
+                    <div class="text-xs text-stone-500 mt-0.5">Teal <span class="font-mono text-[10px]">#16978A</span> · Spatial &amp; Chromatin Mapping</div>
+                  </div>
+                </button>
+                <button type="button" onclick="jumpToTechFilter('Diagnostics')" class="group text-left p-4 rounded-2xl bg-mist-100 hover:bg-white border border-mist-200 hover:border-chartreuse-600 transition-all flex items-start gap-3.5 cursor-pointer">
+                  <span class="w-10 h-10 rounded-xl bg-chartreuse-500 text-ink-900 font-mono font-bold text-xs flex items-center justify-center shrink-0">RNA</span>
+                  <div>
+                    <div class="font-display font-semibold text-sm text-ink-900">Transcriptomics</div>
+                    <div class="text-xs text-stone-500 mt-0.5">Chartreuse <span class="font-mono text-[10px]">#C6F33D</span> · Single-Cell &amp; RNA-Seq</div>
+                  </div>
+                </button>
+                <button type="button" onclick="jumpToTechFilter('Automation')" class="group text-left p-4 rounded-2xl bg-mist-100 hover:bg-white border border-mist-200 hover:border-ink-900 transition-all flex items-start gap-3.5 cursor-pointer">
+                  <span class="w-10 h-10 rounded-xl bg-chartreuse-300 text-ink-900 border border-chartreuse-500 font-mono font-bold text-xs flex items-center justify-center shrink-0">PRO</span>
+                  <div>
+                    <div class="font-display font-semibold text-sm text-ink-900">Proteomics &amp; Functional IVD</div>
+                    <div class="text-xs text-stone-500 mt-0.5">Lime Tint <span class="font-mono text-[10px]">#E5FA9E</span> · Biomarkers &amp; Automation</div>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. WHAT WE DO — THREE PILLARS WITH DUAL-TONE ICONOGRAPHY & ANIMATIONS -->
+    <!-- ===================================================================== -->
+    <section id="what-we-do" class="py-24 bg-silk-light relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-14 reveal">
+          <span class="font-mono inline-block text-xs font-bold tracking-[0.22em] uppercase text-mineral-600 mb-3">01 · What We Do</span>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold text-ink-900 tracking-tight">
+            Three Pillars of Scientific Enablement
+          </h2>
+          <p class="mt-4 text-stone-500 text-base sm:text-lg leading-relaxed">
+            Integrated genomics, clinical diagnostics, and laboratory automation ecosystems engineered for reproducibility and scale.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-7">
+          <!-- Pillar 1: Genomics -->
+          <article class="reveal group bg-white rounded-3xl p-8 border border-ivory-200 hover:border-mineral-800 shadow-card-soft hover:shadow-glow-teal transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="w-full h-28 rounded-2xl bg-ink-900 mb-6 flex items-center justify-center overflow-hidden border border-mineral-800/40 relative">
+                <span class="absolute top-2.5 left-3 font-mono text-[9px] uppercase tracking-widest px-2 py-0.5 rounded bg-mineral-800 text-ivory-100">DNA · #0E5B54</span>
+                <svg class="w-48 h-20" viewBox="0 0 180 72" fill="none">
+                  <path d="M12 18 Q45 58, 90 18 T168 18" stroke="#16978A" stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M12 54 Q45 14, 90 54 T168 54" stroke="#C6F33D" stroke-width="2.5" stroke-linecap="round" />
+                  <line class="dna-rung" style="animation-delay:0s" x1="30" y1="26" x2="30" y2="46" stroke="#C6F33D" stroke-width="2" stroke-linecap="round" />
+                  <line class="dna-rung" style="animation-delay:0.3s" x1="55" y1="22" x2="55" y2="50" stroke="#16978A" stroke-width="2" stroke-linecap="round" />
+                  <line class="dna-rung" style="animation-delay:0.6s" x1="90" y1="18" x2="90" y2="54" stroke="#C6F33D" stroke-width="2.2" stroke-linecap="round" />
+                  <line class="dna-rung" style="animation-delay:0.9s" x1="125" y1="22" x2="125" y2="50" stroke="#16978A" stroke-width="2" stroke-linecap="round" />
+                  <line class="dna-rung" style="animation-delay:1.2s" x1="150" y1="26" x2="150" y2="46" stroke="#C6F33D" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="flex items-center gap-3 mb-3">
+                <svg class="w-8 h-8 shrink-0" viewBox="0 0 36 36" fill="none">
+                  <path d="M18 6 L30 12.5 L18 19 L6 12.5 Z" stroke="#0E5B54" stroke-width="2" stroke-linejoin="round" />
+                  <path d="M6 18.5 L18 25 L30 18.5" stroke="#16978A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M6 24.5 L18 31 L30 24.5" stroke="#C6F33D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <h3 class="font-display text-2xl font-semibold text-ink-900">Genomics</h3>
+              </div>
+              <p class="text-stone-500 text-sm leading-relaxed mb-5">
+                Production-scale and benchtop NGS platforms, enzymatic library prep chemistries, spatial biology, and GPU-accelerated bioinformatics pipelines.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="px-2.5 py-1 rounded-md font-mono text-[11px] font-semibold bg-mist-100 text-mineral-800">NGS Platforms</span>
+                <span class="px-2.5 py-1 rounded-md font-mono text-[11px] font-semibold bg-mist-100 text-mineral-800">Spatial Omics</span>
+                <span class="px-2.5 py-1 rounded-md font-mono text-[11px] font-semibold bg-mist-100 text-mineral-800">Library Prep</span>
+              </div>
+            </div>
+            <button type="button" onclick="jumpToTechFilter('Sequencing')" class="inline-flex items-center gap-2 text-sm font-display font-semibold text-mineral-800 group-hover:text-mineral-600 transition-colors pt-4 border-t border-mist-200 cursor-pointer">
+              <span>Explore Pillar</span>
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+            </button>
+          </article>
+
+          <!-- Pillar 2: Diagnostics -->
+          <article class="reveal group bg-white rounded-3xl p-8 border border-ivory-200 hover:border-mineral-600 shadow-card-soft hover:shadow-glow-teal transition-all duration-300 flex flex-col justify-between" style="transition-delay: 80ms;">
+            <div>
+              <div class="w-full h-28 rounded-2xl bg-ink-900 mb-6 flex items-center justify-center overflow-hidden border border-mineral-800/40 relative">
+                <span class="absolute top-2.5 left-3 font-mono text-[9px] uppercase tracking-widest px-2 py-0.5 rounded bg-chartreuse-500 text-ink-900 font-bold">RNA · #C6F33D</span>
+                <svg class="w-48 h-20" viewBox="0 0 180 72" fill="none">
+                  <line x1="12" y1="42" x2="168" y2="42" stroke="#C6F33D" stroke-opacity="0.45" stroke-dasharray="4 4" />
+                  <path class="qpcr-curve" d="M12 60 C55 60, 72 58, 92 34 C112 10, 134 12, 168 12" stroke="#C6F33D" stroke-width="2.8" stroke-linecap="round" />
+                  <path class="qpcr-curve" style="animation-delay:0.45s" d="M12 60 C68 60, 88 58, 108 38 C126 18, 145 18, 168 18" stroke="#16978A" stroke-width="2.2" stroke-linecap="round" />
+                  <circle cx="88" cy="42" r="3.5" fill="#C6F33D" />
+                </svg>
+              </div>
+              <div class="flex items-center gap-3 mb-3">
+                <svg class="w-8 h-8 shrink-0" viewBox="0 0 36 36" fill="none">
+                  <circle cx="18" cy="18" r="12" stroke="#0E5B54" stroke-width="2" />
+                  <circle cx="18" cy="18" r="6.5" stroke="#16978A" stroke-width="2" />
+                  <circle cx="18" cy="18" r="2.5" fill="#C6F33D" />
+                </svg>
+                <h3 class="font-display text-2xl font-semibold text-ink-900">Diagnostics</h3>
+              </div>
+              <p class="text-stone-500 text-sm leading-relaxed mb-5">
+                CE-IVD molecular diagnostic assays, multiplex real-time PCR platforms, and clinical oncology panels built for accredited hospital laboratories.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="px-2.5 py-1 rounded-md font-mono text-[11px] font-semibold bg-mist-100 text-mineral-800">Multiplex PCR</span>
+                <span class="px-2.5 py-1 rounded-md font-mono text-[11px] font-semibold bg-mist-100 text-mineral-800">Clinical IVD</span>
+                <span class="px-2.5 py-1 rounded-md font-mono text-[11px] font-semibold bg-mist-100 text-mineral-800">Biomarkers</span>
+              </div>
+            </div>
+            <button type="button" onclick="jumpToTechFilter('Diagnostics')" class="inline-flex items-center gap-2 text-sm font-display font-semibold text-mineral-800 group-hover:text-mineral-600 transition-colors pt-4 border-t border-mist-200 cursor-pointer">
+              <span>Explore Pillar</span>
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+            </button>
+          </article>
+
+          <!-- Pillar 3: Life-Sciences Technologies -->
+          <article class="reveal group bg-white rounded-3xl p-8 border border-ivory-200 hover:border-mineral-600 shadow-card-soft hover:shadow-glow-teal transition-all duration-300 flex flex-col justify-between" style="transition-delay: 160ms;">
+            <div>
+              <div class="w-full h-28 rounded-2xl bg-ink-900 mb-6 flex items-center justify-center overflow-hidden border border-mineral-800/40 relative">
+                <span class="absolute top-2.5 left-3 font-mono text-[9px] uppercase tracking-widest px-2 py-0.5 rounded bg-mineral-600 text-white">WORKFLOW · #16978A</span>
+                <svg class="w-48 h-20" viewBox="0 0 180 72" fill="none">
+                  <rect x="26" y="10" width="128" height="10" rx="5" fill="#0E5B54" stroke="#16978A" />
+                  <line x1="50" y1="20" x2="50" y2="30" stroke="#16978A" stroke-width="3" />
+                  <line x1="90" y1="20" x2="90" y2="30" stroke="#C6F33D" stroke-width="3" />
+                  <line x1="130" y1="20" x2="130" y2="30" stroke="#16978A" stroke-width="3" />
+                  <circle class="micro-drop" style="animation-delay:0s" cx="50" cy="32" r="3.5" fill="#16978A" />
+                  <circle class="micro-drop" style="animation-delay:0.5s" cx="90" cy="32" r="4" fill="#C6F33D" />
+                  <circle class="micro-drop" style="animation-delay:1s" cx="130" cy="32" r="3.5" fill="#16978A" />
+                  <rect x="30" y="56" width="120" height="10" rx="3" fill="#0E5B54" stroke="#16978A" />
+                </svg>
+              </div>
+              <div class="flex items-center gap-3 mb-3">
+                <svg class="w-8 h-8 shrink-0" viewBox="0 0 36 36" fill="none">
+                  <path d="M14 7 H22 M15 7 V14 L8.5 26 C7.5 27.8 8.8 30 10.9 30 H25.1 C27.2 30 28.5 27.8 27.5 26 L21 14 V7" stroke="#0E5B54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M11 23 H25 L27 26.5 C27.5 27.8 26.6 29 25.1 29 H10.9 C9.4 29 8.5 27.8 9 26.5 Z" fill="#C6F33D" />
+                </svg>
+                <h3 class="font-display text-2xl font-semibold text-ink-900">Life-Sciences Tech</h3>
+              </div>
+              <p class="text-stone-500 text-sm leading-relaxed mb-5">
+                Walk-away 96-channel liquid handling robotics, magnetic-bead extraction workstations, and certified consumables for zero-bottleneck workflows.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="px-2.5 py-1 rounded-md font-mono text-[11px] font-semibold bg-mist-100 text-mineral-800">Liquid Handling</span>
+                <span class="px-2.5 py-1 rounded-md font-mono text-[11px] font-semibold bg-mist-100 text-mineral-800">Automation</span>
+                <span class="px-2.5 py-1 rounded-md font-mono text-[11px] font-semibold bg-mist-100 text-mineral-800">Consumables</span>
+              </div>
+            </div>
+            <button type="button" onclick="jumpToTechFilter('Automation')" class="inline-flex items-center gap-2 text-sm font-display font-semibold text-mineral-800 group-hover:text-mineral-600 transition-colors pt-4 border-t border-mist-200 cursor-pointer">
+              <span>Explore Pillar</span>
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. FEATURED TECHNOLOGIES (Single-Row Sliding Filter Pill + Modal)     -->
+    <!-- ===================================================================== -->
+    <section id="technologies" class="py-24 bg-white border-y border-mist-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col xl:flex-row xl:items-end justify-between gap-6 mb-12 reveal">
+          <div class="max-w-2xl min-w-0">
+            <span class="font-mono inline-block text-xs font-bold tracking-[0.22em] uppercase text-mineral-600 mb-3">02 · Featured Technologies</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-semibold text-ink-900 tracking-tight">
+              Sequencing Platforms &amp; Priority Systems
+            </h2>
+          </div>
+
+          <!-- Single-Row Pill Filter Bar -->
+          <div class="max-w-full overflow-x-auto no-scrollbar shrink-0 pb-1 -mb-1">
+            <div id="tech-filter-bar" class="relative inline-flex flex-nowrap items-center gap-1 p-1.5 rounded-full bg-mist-100 border border-mist-200 whitespace-nowrap">
+              <div id="tech-pill" class="absolute top-1.5 bottom-1.5 left-0 rounded-full bg-mineral-800 shadow-sm transition-all duration-300 ease-out pointer-events-none"></div>
+              <button type="button" data-filter="All" aria-pressed="true" class="tech-filter-btn relative z-10 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-chartreuse-500 transition-colors cursor-pointer shrink-0">All</button>
+              <button type="button" data-filter="Sequencing" aria-pressed="false" class="tech-filter-btn relative z-10 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-ink-700 hover:text-mineral-800 transition-colors cursor-pointer shrink-0">Sequencing</button>
+              <button type="button" data-filter="Diagnostics" aria-pressed="false" class="tech-filter-btn relative z-10 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-ink-700 hover:text-mineral-800 transition-colors cursor-pointer shrink-0">Diagnostics</button>
+              <button type="button" data-filter="Automation" aria-pressed="false" class="tech-filter-btn relative z-10 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-ink-700 hover:text-mineral-800 transition-colors cursor-pointer shrink-0">Automation</button>
+              <button type="button" data-filter="Consumables" aria-pressed="false" class="tech-filter-btn relative z-10 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-ink-700 hover:text-mineral-800 transition-colors cursor-pointer shrink-0">Consumables</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="tech-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. TECHNOLOGY PARTNERS (Dual-Row Marquee + OEM Capability Matrix)     -->
+    <!-- ===================================================================== -->
+    <section id="partners" class="py-24 bg-silk-dark text-white relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 mb-12">
+        <div class="max-w-3xl reveal">
+          <span class="font-mono inline-block text-xs font-bold tracking-[0.22em] uppercase text-chartreuse-500 mb-3">03 · Technology Partners</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight">
+            Global OEM Brands &amp; Capabilities
+          </h2>
+          <p class="mt-3 text-ivory-100/75 text-base leading-relaxed">
+            Strategic alliances with category-defining global OEMs—bringing validated instruments, chemistries, and bioinformatics directly to your laboratory.
+          </p>
+        </div>
+      </div>
+
+      <!-- Infinite Seamless Dual-Row Marquee -->
+      <div class="marquee-wrapper space-y-4 mb-16 relative z-10">
+        <div class="overflow-hidden">
+          <div id="marquee-row-1" class="marquee-track-left gap-4 px-2"></div>
+        </div>
+        <div class="overflow-hidden">
+          <div id="marquee-row-2" class="marquee-track-right gap-4 px-2"></div>
+        </div>
+      </div>
+
+      <!-- Filterable OEM Capability Matrix -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+          <h3 class="font-display text-xl font-semibold text-white">OEM Capability Matrix</h3>
+          <div id="partner-filters" class="flex flex-wrap gap-2">
+            <button type="button" data-partner="All" class="partner-filter-btn px-4 py-1.5 rounded-full font-mono text-xs font-bold bg-chartreuse-500 text-ink-900 transition-all cursor-pointer">All Domains</button>
+            <button type="button" data-partner="Sequencing" class="partner-filter-btn px-4 py-1.5 rounded-full font-mono text-xs font-bold bg-ink-950/70 text-ivory-100 border border-mineral-600/40 hover:border-chartreuse-500 transition-all cursor-pointer">Sequencing OEMs</button>
+            <button type="button" data-partner="IVD" class="partner-filter-btn px-4 py-1.5 rounded-full font-mono text-xs font-bold bg-ink-950/70 text-ivory-100 border border-mineral-600/40 hover:border-chartreuse-500 transition-all cursor-pointer">Molecular IVD</button>
+            <button type="button" data-partner="Automation" class="partner-filter-btn px-4 py-1.5 rounded-full font-mono text-xs font-bold bg-ink-950/70 text-ivory-100 border border-mineral-600/40 hover:border-chartreuse-500 transition-all cursor-pointer">Automation</button>
+            <button type="button" data-partner="Consumables" class="partner-filter-btn px-4 py-1.5 rounded-full font-mono text-xs font-bold bg-ink-950/70 text-ivory-100 border border-mineral-600/40 hover:border-chartreuse-500 transition-all cursor-pointer">Reagents &amp; Kits</button>
+          </div>
+        </div>
+        <div id="partner-matrix" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. APPLICATIONS — INTERACTIVE SAMPLE-TO-INSIGHT WORKFLOW PIPELINE     -->
+    <!-- ===================================================================== -->
+    <section id="applications" class="py-24 bg-mineral-800 text-white relative overflow-hidden">
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink-950/40 via-transparent to-ink-950/60"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="max-w-3xl mb-10 reveal">
+          <span class="font-mono inline-block text-xs font-bold tracking-[0.22em] uppercase text-chartreuse-500 mb-3">04 · Applications</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight">
+            Interactive Sample-to-Insight Workflows
+          </h2>
+          <p class="mt-3 text-ivory-100/80 text-base">
+            Select a clinical or research domain to inspect the integrated 4-stage pipeline and live operational impact.
+          </p>
+        </div>
+
+        <!-- 4 Clickable Application Tabs -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-8" id="app-tabs" role="tablist" aria-label="Application Workflows">
+          <button type="button" role="tab" aria-selected="true" data-app="oncology" class="app-tab-btn text-left p-4 rounded-2xl bg-chartreuse-500 text-ink-900 font-display font-semibold transition-all shadow-glow-lime cursor-pointer">
+            <div class="font-mono text-[10px] uppercase tracking-widest opacity-80 mb-1">01 · Oncology</div>
+            <div class="text-sm sm:text-base">Clinical Oncology</div>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-app="infectious" class="app-tab-btn text-left p-4 rounded-2xl bg-ink-950/65 text-ivory-100 border border-mineral-600/40 hover:border-chartreuse-500/60 font-display font-semibold transition-all cursor-pointer">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-chartreuse-500 mb-1">02 · Surveillance</div>
+            <div class="text-sm sm:text-base">Infectious Disease</div>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-app="translational" class="app-tab-btn text-left p-4 rounded-2xl bg-ink-950/65 text-ivory-100 border border-mineral-600/40 hover:border-chartreuse-500/60 font-display font-semibold transition-all cursor-pointer">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-chartreuse-500 mb-1">03 · Discovery</div>
+            <div class="text-sm sm:text-base">Translational Genomics</div>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-app="healthcare" class="app-tab-btn text-left p-4 rounded-2xl bg-ink-950/65 text-ivory-100 border border-mineral-600/40 hover:border-chartreuse-500/60 font-display font-semibold transition-all cursor-pointer">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-chartreuse-500 mb-1">04 · Precision</div>
+            <div class="text-sm sm:text-base">Precision Healthcare &amp; IVD</div>
+          </button>
+        </div>
+
+        <!-- Dynamic 4-Stage Pipeline + Metrics Panel -->
+        <div id="app-panel" class="rounded-3xl bg-ink-950/85 border border-mineral-600/40 p-6 sm:p-10 backdrop-blur-md"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. WHY OXYOMICS — 4-PILLAR BENTO GRID WITH BRAND ICONOGRAPHY          -->
+    <!-- ===================================================================== -->
+    <section id="why-oxyomics" class="py-24 bg-silk-light">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-14 reveal">
+          <span class="font-mono inline-block text-xs font-bold tracking-[0.22em] uppercase text-mineral-600 mb-3">05 · Why Oxyomics</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold text-ink-900 tracking-tight">
+            Built for Scientific Rigor &amp; Operational Uptime
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-6">
+          <!-- Bento 1: Technology Access -->
+          <div class="reveal spotlight-card md:col-span-7 bg-ink-900 text-white rounded-3xl p-8 border border-mineral-600/35 flex flex-col justify-between">
+            <div class="relative z-10">
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-chartreuse-500 text-ink-900">01 · TECHNOLOGY ACCESS</span>
+                <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none">
+                  <rect x="6" y="12" width="14" height="14" rx="3" stroke="#C6F33D" stroke-width="2" />
+                  <rect x="16" y="6" width="14" height="14" rx="3" stroke="#16978A" stroke-width="2" />
+                </svg>
+              </div>
+              <h3 class="font-display text-2xl sm:text-3xl font-semibold mb-3">Direct Global-to-Lab Supply Network</h3>
+              <p class="text-ivory-100/75 text-sm leading-relaxed max-w-xl mb-6">
+                Cold-chain validated access to frontier OEM sequencers, reagents, and consumables without procurement bottlenecks.
+              </p>
+            </div>
+            <div class="relative z-10 bg-ink-950/75 rounded-2xl p-4 border border-mineral-600/30">
+              <svg viewBox="0 0 420 90" class="w-full h-20" fill="none">
+                <path class="pipeline-flow" d="M36 45 Q120 10, 210 45 T384 45" stroke="#C6F33D" stroke-width="2" />
+                <path class="pipeline-flow" style="animation-duration:2s" d="M36 45 Q120 80, 210 45 T384 45" stroke="#16978A" stroke-width="1.8" />
+                <circle cx="36" cy="45" r="7" fill="#16978A" stroke="#C6F33D" stroke-width="2" />
+                <circle cx="210" cy="45" r="9" fill="#0E5B54" stroke="#C6F33D" stroke-width="2.5" />
+                <circle cx="384" cy="45" r="7" fill="#C6F33D" />
+                <text x="14" y="76" fill="#F6F4EE" font-family="JetBrains Mono" font-size="9">OEM HUB</text>
+                <text x="176" y="78" fill="#C6F33D" font-family="JetBrains Mono" font-size="9">OXYOMICS CORE</text>
+                <text x="348" y="76" fill="#F6F4EE" font-family="JetBrains Mono" font-size="9">YOUR LAB</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Bento 2: Scientific Understanding -->
+          <div class="reveal md:col-span-5 bg-white rounded-3xl p-8 border border-ivory-200 shadow-card-soft flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-mineral-800 text-chartreuse-500">02 · SCIENTIFIC RIGOR</span>
+                <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none">
+                  <line x1="8" y1="28" x2="8" y2="21" stroke="#0E5B54" stroke-width="2.5" stroke-linecap="round" />
+                  <line x1="15" y1="28" x2="15" y2="16" stroke="#16978A" stroke-width="2.5" stroke-linecap="round" />
+                  <line x1="22" y1="28" x2="22" y2="12" stroke="#16978A" stroke-width="2.5" stroke-linecap="round" />
+                  <line x1="29" y1="28" x2="29" y2="7" stroke="#C6F33D" stroke-width="2.8" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3 class="font-display text-2xl font-semibold text-ink-900 mb-3">PhD Field Application Scientists</h3>
+              <p class="text-stone-500 text-sm leading-relaxed mb-6">
+                Deep assay chemistry and bioinformatics guidance to match every biological question with the optimal platform.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-mist-100 border border-mist-200 space-y-2.5 font-mono text-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-ink-700">Assay Design Review</span>
+                <span class="text-mineral-600 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-mineral-600 animate-pulse"></span>VERIFIED</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-ink-700">Bioinformatics Pipeline</span>
+                <span class="text-mineral-800 font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-chartreuse-600 animate-pulse"></span>OPTIMIZED</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bento 3: Implementation & Validation -->
+          <div class="reveal md:col-span-5 bg-white rounded-3xl p-8 border border-ivory-200 shadow-card-soft flex flex-col justify-between">
+            <div>
+              <span class="font-mono inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-mineral-800 text-chartreuse-500 mb-4">03 · IMPLEMENTATION</span>
+              <h3 class="font-display text-2xl font-semibold text-ink-900 mb-3">Turnkey IQ / OQ / PQ Validation</h3>
+              <p class="text-stone-500 text-sm leading-relaxed mb-6">
+                Site readiness, instrument qualification, LIMS integration, and clinical assay validation for rapid time-to-first-data.
+              </p>
+            </div>
+            <div class="grid grid-cols-3 gap-2 font-mono text-center">
+              <div class="p-3 rounded-xl bg-mineral-800 text-chartreuse-500 font-bold text-xs">IQ<div class="text-[10px] text-ivory-100/75 font-normal mt-0.5">Install</div></div>
+              <div class="p-3 rounded-xl bg-mineral-800 text-chartreuse-500 font-bold text-xs">OQ<div class="text-[10px] text-ivory-100/75 font-normal mt-0.5">Operate</div></div>
+              <div class="p-3 rounded-xl bg-chartreuse-500 text-ink-900 font-bold text-xs shadow-glow-lime">PQ<div class="text-[10px] text-ink-900/80 font-normal mt-0.5">Perform</div></div>
+            </div>
+          </div>
+
+          <!-- Bento 4: Lifecycle Support & 99.8% Uptime Ring -->
+          <div class="reveal spotlight-card md:col-span-7 bg-gradient-to-br from-mineral-800 to-ink-950 text-white rounded-3xl p-8 border border-mineral-600/40 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="relative z-10 space-y-3">
+              <span class="font-mono inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold bg-ink-950/80 text-chartreuse-500 border border-chartreuse-500/35">
+                <span class="w-2 h-2 rounded-full bg-chartreuse-500 animate-ping"></span>
+                04 · LIFECYCLE SUPPORT
+              </span>
+              <h3 class="font-display text-2xl sm:text-3xl font-semibold">Preventive Care &amp; Rapid Uptime SLAs</h3>
+              <p class="text-ivory-100/80 text-sm leading-relaxed max-w-md">
+                Certified field service engineers, proactive calibration, and local spare-part readiness keep mission-critical labs running continuously.
+              </p>
+            </div>
+
+            <div class="relative z-10 shrink-0 w-36 h-36 flex items-center justify-center">
+              <svg class="w-36 h-36 -rotate-90" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="50" stroke="rgba(22,151,138,0.25)" stroke-width="10" fill="none" />
+                <circle id="uptime-ring" cx="60" cy="60" r="50" stroke="#C6F33D" stroke-width="10" stroke-linecap="round" fill="none" stroke-dasharray="314.16" stroke-dashoffset="314.16" style="transition: stroke-dashoffset 1.6s cubic-bezier(0.16, 1, 0.3, 1);" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span class="font-display text-2xl font-bold text-chartreuse-500">99.8%</span>
+                <span class="font-mono text-[10px] text-ivory-100/75 uppercase">Uptime SLA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. KNOWLEDGE CENTRE (Searchable, Filterable + .txt Datasheet Export)  -->
+    <!-- ===================================================================== -->
+    <section id="resources" class="py-24 bg-white border-t border-mist-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 reveal">
+          <div class="max-w-2xl">
+            <span class="font-mono inline-block text-xs font-bold tracking-[0.22em] uppercase text-mineral-600 mb-3">06 · Knowledge Centre</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-semibold text-ink-900 tracking-tight">
+              Technical Resources &amp; Product Literature
+            </h2>
+          </div>
+
+          <div class="relative w-full lg:w-80">
+            <input id="resource-search" type="text" placeholder="Search datasheets, notes..." class="w-full pl-11 pr-10 py-3 rounded-full bg-mist-100 border border-mist-200 focus:border-mineral-600 focus:bg-white outline-none text-sm text-ink-900 transition-all" />
+            <svg class="w-5 h-5 text-stone-500 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" /></svg>
+            <button id="resource-search-clear" type="button" aria-label="Clear search" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-mist-200 hover:bg-mineral-800 hover:text-chartreuse-500 text-ink-700 items-center justify-center transition-colors cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+          <div id="resource-filters" class="flex flex-wrap gap-2">
+            <button type="button" data-res="All" class="res-filter-btn px-4 py-2 rounded-full font-mono text-xs font-bold bg-mineral-800 text-chartreuse-500 transition-all cursor-pointer">All</button>
+            <button type="button" data-res="Datasheets" class="res-filter-btn px-4 py-2 rounded-full font-mono text-xs font-bold bg-mist-100 text-ink-700 hover:bg-mist-200 transition-all cursor-pointer">Datasheets</button>
+            <button type="button" data-res="Application Notes" class="res-filter-btn px-4 py-2 rounded-full font-mono text-xs font-bold bg-mist-100 text-ink-700 hover:bg-mist-200 transition-all cursor-pointer">Application Notes</button>
+            <button type="button" data-res="Whitepapers" class="res-filter-btn px-4 py-2 rounded-full font-mono text-xs font-bold bg-mist-100 text-ink-700 hover:bg-mist-200 transition-all cursor-pointer">Whitepapers</button>
+            <button type="button" data-res="Updates" class="res-filter-btn px-4 py-2 rounded-full font-mono text-xs font-bold bg-mist-100 text-ink-700 hover:bg-mist-200 transition-all cursor-pointer">Updates</button>
+          </div>
+          <span id="resource-count" class="font-mono text-xs text-stone-500">Showing 6 of 6 documents</span>
+        </div>
+
+        <div id="resource-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 8. CONTACT HUB (Streamlined Business & Technical Enquiry Form)        -->
+    <!-- ===================================================================== -->
+    <section id="contact" class="py-24 bg-silk-light border-t border-mist-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <!-- Left Companion Info Panel -->
+          <div class="lg:col-span-5 space-y-6 reveal">
+            <div>
+              <span class="font-mono inline-block text-xs font-bold tracking-[0.22em] uppercase text-mineral-600 mb-3">07 · Contact Us</span>
+              <h2 class="font-display text-3xl sm:text-4xl font-semibold text-ink-900 tracking-tight">
+                Start a Scientific or Commercial Conversation
+              </h2>
+              <p class="mt-3 text-stone-500 text-base leading-relaxed">
+                Connect directly with our PhD application scientists and commercial specialists for instrument quotes, assay validation, or turnkey lab setup.
+              </p>
+            </div>
+
+            <!-- Live Advisory Desk Status -->
+            <div class="p-5 rounded-2xl bg-white border border-ivory-200 shadow-card-soft flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="relative flex h-3 w-3 shrink-0">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-mineral-600 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-3 w-3 bg-mineral-600"></span>
+                </span>
+                <div>
+                  <div class="font-display font-semibold text-sm text-ink-900">Scientific Advisory Desk Online</div>
+                  <div class="font-mono text-[11px] text-stone-500">Avg. response under 4 business hours</div>
+                </div>
+              </div>
+              <span class="font-mono text-[11px] font-bold px-2.5 py-1 rounded-md bg-chartreuse-300 text-ink-900">24/7</span>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white border border-ivory-200 shadow-card-soft space-y-3 text-sm">
+              <div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-mineral-600 font-bold">Direct Channels</div>
+                <div class="text-ink-900 font-semibold mt-0.5">partnerships@oxyomics.com · sales@oxyomics.com</div>
+              </div>
+              <div class="pt-3 border-t border-mist-200">
+                <div class="font-mono text-[11px] uppercase tracking-wider text-mineral-600 font-bold">Regional Hubs</div>
+                <div class="text-stone-500 mt-0.5">Bengaluru · Hyderabad · Chennai · Singapore · Zurich</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Dual-Mode Form Card -->
+          <!-- Right Streamlined Business Enquiry Form Card -->
+          <div class="lg:col-span-7 reveal">
+            <div class="bg-ink-900 text-white rounded-3xl p-6 sm:p-10 shadow-glow-teal border border-mineral-600/35">
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-6 mb-6 border-b border-mineral-600/30">
+                <div>
+                  <h3 class="font-display text-xl sm:text-2xl font-semibold text-white">Business &amp; Product Enquiry</h3>
+                  <p class="text-xs text-ivory-100/65 mt-1">Request specifications, pricing, or a technical consultation.</p>
+                </div>
+                <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full bg-mineral-800 text-chartreuse-500 border border-chartreuse-500/35">Direct Desk</span>
+              </div>
+
+              <form id="contact-form" class="space-y-4" novalidate>
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="full-name" class="block font-mono text-[11px] uppercase tracking-wider text-ivory-100/75 mb-1.5">Full Name *</label>
+                    <input id="full-name" type="text" required placeholder="Dr. Ananya Sharma" class="contact-field w-full px-4 py-3 rounded-xl bg-ink-950/80 border border-mineral-600/40 text-white placeholder-ivory-100/35 focus:border-chartreuse-500 outline-none text-sm transition-colors" />
+                  </div>
+                  <div>
+                    <label for="organization" class="block font-mono text-[11px] uppercase tracking-wider text-ivory-100/75 mb-1.5">Organization / Lab *</label>
+                    <input id="organization" type="text" required placeholder="National Genomics Institute" class="contact-field w-full px-4 py-3 rounded-xl bg-ink-950/80 border border-mineral-600/40 text-white placeholder-ivory-100/35 focus:border-chartreuse-500 outline-none text-sm transition-colors" />
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="email" class="block font-mono text-[11px] uppercase tracking-wider text-ivory-100/75 mb-1.5">Work Email *</label>
+                    <input id="email" type="email" required placeholder="ananya@institute.org" class="contact-field w-full px-4 py-3 rounded-xl bg-ink-950/80 border border-mineral-600/40 text-white placeholder-ivory-100/35 focus:border-chartreuse-500 outline-none text-sm transition-colors" />
+                  </div>
+                  <div>
+                    <label for="org-type" class="block font-mono text-[11px] uppercase tracking-wider text-ivory-100/75 mb-1.5">Organization Type</label>
+                    <select id="org-type" class="w-full px-4 py-3 rounded-xl bg-ink-950 border border-mineral-600/40 text-white focus:border-chartreuse-500 outline-none text-sm">
+                      <option value="Clinical Diagnostics Laboratory">Clinical Diagnostics Laboratory</option>
+                      <option value="Academic / Research Institute">Academic / Research Institute</option>
+                      <option value="Biopharma / CRO">Biopharma / CRO</option>
+                      <option value="Hospital / Healthcare Network">Hospital / Healthcare Network</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="details" class="block font-mono text-[11px] uppercase tracking-wider text-ivory-100/75 mb-1.5">Project / Platform Requirements *</label>
+                  <textarea id="details" rows="4" required placeholder="Describe your throughput goals, clinical assay needs, or instrument configuration..." class="contact-field w-full px-4 py-3 rounded-xl bg-ink-950/80 border border-mineral-600/40 text-white placeholder-ivory-100/35 focus:border-chartreuse-500 outline-none text-sm transition-colors"></textarea>
+                </div>
+
+                <div id="form-error" role="alert" class="hidden text-xs font-semibold text-rose-300 bg-rose-950/70 border border-rose-500/40 px-4 py-2.5 rounded-xl"></div>
+
+                <button type="submit" id="submit-btn" class="w-full py-4 rounded-xl bg-chartreuse-500 hover:bg-chartreuse-400 text-ink-900 font-display font-bold text-sm sm:text-base transition-all shadow-glow-lime flex items-center justify-center gap-2 cursor-pointer">
+                  <span>Submit Enquiry</span>
+                </button>
+              </form>
+
+              <!-- Confirmation Receipt -->
+              <div id="form-success" class="hidden text-center py-8 space-y-4">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-chartreuse-500/20 border border-chartreuse-500 flex items-center justify-center text-chartreuse-500">
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                </div>
+                <h3 class="font-display text-2xl font-semibold text-white">Enquiry Confirmed</h3>
+                <p id="receipt-summary" class="text-sm text-ivory-100/80 max-w-md mx-auto"></p>
+                <div id="receipt-ref" class="inline-block px-4 py-2 rounded-lg bg-ink-950 border border-chartreuse-500/40 font-mono text-xs text-chartreuse-500 font-bold"></div>
+                <div class="pt-2">
+                  <button type="button" id="reset-form-btn" class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-all cursor-pointer">Submit Another Enquiry</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 9. FOOTER                                                             -->
+  <!-- ===================================================================== -->
+  <footer class="bg-ink-950 text-ivory-100/80 pt-16 pb-10 border-t border-mineral-600/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-mineral-600/25">
+        <div class="md:col-span-4 space-y-4">
+          <div class="flex items-center gap-3">
+            <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none">
+              <path d="M12 6 H22 C25.3 6 28 8.7 28 12 V18 C28 21.5 29.8 23 33 23 H34 C37.3 23 40 25.7 40 29 V34 C40 37.3 37.3 40 34 40 H32 C28.5 40 27 42 27 45.5 V52 C27 55.3 24.3 58 21 58 H11 C7.7 58 5 55.3 5 52 V45 C5 41.7 7.7 39 11 39 H17 C20.5 39 22 37 22 33.5 V29.5 C22 26 20.5 24 17 24 H12 C8.7 24 6 21.3 6 18 V12 C6 8.7 8.7 6 12 6 Z" fill="#16978A" />
+              <path d="M43 16 H52 C55.3 16 58 18.7 58 22 V32 C58 35.3 55.3 38 52 38 H47 C43.8 38 42.5 39.8 42.5 42.8 V47 C42.5 50.3 39.8 53 36.5 53 H33 C30.2 53 28 50.8 28 48 V45.5 C28 42.7 30.2 40.5 33 40.5 H35 C37.8 40.5 39.5 38.8 39.5 36 V22 C39.5 18.7 40.8 16 43 16 Z" fill="#C6F33D" />
+            </svg>
+            <span class="font-display font-bold text-xl text-white">Oxyomics</span>
+          </div>
+          <p class="text-sm text-ivory-100/65 leading-relaxed">
+            Life Sciences · Diagnostics · Technology.<br />
+            From biological foundation to functional expression.
+          </p>
+        </div>
+
+        <div class="md:col-span-2 space-y-2.5 text-sm">
+          <div class="font-display font-semibold text-white mb-3">Company</div>
+          <a href="#home" class="block hover:text-chartreuse-500">Home</a>
+          <a href="#omics-story" class="block hover:text-chartreuse-500">Omics System</a>
+          <a href="#what-we-do" class="block hover:text-chartreuse-500">What We Do</a>
+          <a href="#why-oxyomics" class="block hover:text-chartreuse-500">Why Oxyomics</a>
+        </div>
+
+        <div class="md:col-span-2 space-y-2.5 text-sm">
+          <div class="font-display font-semibold text-white mb-3">Solutions</div>
+          <a href="#technologies" class="block hover:text-chartreuse-500">Technologies</a>
+          <a href="#partners" class="block hover:text-chartreuse-500">OEM Partners</a>
+          <a href="#applications" class="block hover:text-chartreuse-500">Applications</a>
+          <a href="#resources" class="block hover:text-chartreuse-500">Knowledge Centre</a>
+        </div>
+
+        <div class="md:col-span-4 space-y-3">
+          <div class="font-display font-semibold text-white text-sm">Scientific Updates Newsletter</div>
+          <p class="text-xs text-ivory-100/65">Quarterly multi-omics briefs, OEM launches, and clinical application notes.</p>
+          <form id="newsletter-form" class="flex gap-2">
+            <input id="newsletter-email" type="email" required placeholder="you@laboratory.org" class="flex-1 px-4 py-2.5 rounded-xl bg-ink-900 border border-mineral-600/40 text-sm text-white placeholder-ivory-100/40 focus:border-chartreuse-500 outline-none" />
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-chartreuse-500 text-ink-900 font-display font-bold text-xs hover:bg-chartreuse-400 transition-colors cursor-pointer">Subscribe</button>
+          </form>
+          <div id="newsletter-msg" class="font-mono text-xs text-chartreuse-500 hidden">✓ Subscribed to Oxyomics Scientific Briefs.</div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-ivory-100/50">
+        <div>&copy; 2026 Oxyomics Life Sciences. All rights reserved.</div>
+        <div>Route B Brand Elements · P1 Mineral Teal &amp; Chartreuse · Manrope</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE MODAL (Tech Specs & Resource Preview / Download)          -->
+  <!-- ===================================================================== -->
+  <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink-950/85 backdrop-blur-md" role="dialog" aria-modal="true" aria-label="Technical Details">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-mist-200 p-6 sm:p-8 relative">
+      <button id="modal-close" type="button" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-mist-100 hover:bg-mist-200 flex items-center justify-center text-ink-900 cursor-pointer" aria-label="Close Modal">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Floating Back-to-Top Button -->
+  <button id="back-to-top" type="button" aria-label="Back to top" class="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-mineral-800 hover:bg-mineral-700 text-chartreuse-500 border border-chartreuse-500/40 shadow-glow-teal flex items-center justify-center opacity-0 pointer-events-none translate-y-3 transition-all duration-300 cursor-pointer">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" /></svg>
+  </button>
+
+  <!-- Floating Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-ink-950/95 text-ivory-100 border border-chartreuse-500/50 shadow-glow-teal font-mono text-xs flex items-center gap-2.5 opacity-0 pointer-events-none translate-y-4 transition-all duration-300">
+    <span class="w-2 h-2 rounded-full bg-chartreuse-500 shrink-0"></span>
+    <span id="toast-msg">Notification</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- COMPLETE APPLICATION LOGIC & 60FPS ANIMATION ENGINES                  -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. STRUCTURED APPLICATION DATA STORES (WITH -OMICS COLOR CODING)
+    // =========================================================================
+    const TECHNOLOGIES = [
+      {
+        id: 'ngs-ultra',
+        category: 'Sequencing',
+        omicsTag: 'GENOMICS · DNA',
+        omicsBadgeClass: 'bg-mineral-800 text-white',
+        status: 'Flagship',
+        visual: 'sequencer',
+        name: 'NovaSeq-Class Ultra-High Throughput NGS',
+        summary: 'Dual flow-cell patterned array sequencing engineered for population-scale WGS, clinical exomes, and deep single-cell transcriptomics.',
+        perfLabel: 'Q30 Base Call Accuracy',
+        perfPct: 96,
+        specs: {
+          'Max Output / Run': 'Up to 16 Tb (Dual Flow Cell)',
+          'Read Length': '2 × 150 bp / 2 × 250 bp',
+          'Quality Score': '> 94% Bases ≥ Q30',
+          'Run Time': '24 – 48 Hours',
+          'Primary Applications': 'WGS, Oncology Panels, Single-Cell RNA-seq'
+        }
+      },
+      {
+        id: 'ngs-bench',
+        category: 'Sequencing',
+        omicsTag: 'EPIGENOMICS & SPATIAL',
+        omicsBadgeClass: 'bg-mineral-600 text-white',
+        status: 'Clinical Ready',
+        visual: 'sequencer',
+        name: 'Precision Benchtop Sequencing System',
+        summary: 'Compact, cartridge-loaded NGS platform designed for hospital molecular labs running targeted oncology and microbial surveillance.',
+        perfLabel: 'Turnaround Efficiency',
+        perfPct: 92,
+        specs: {
+          'Max Output / Run': '15 Gb – 360 Gb Flexible',
+          'Read Length': '2 × 150 bp / 2 × 300 bp',
+          'On-Board Compute': 'Integrated GPU Secondary Analysis',
+          'Run Time': '11 – 26 Hours',
+          'Compliance': 'RUO & CE-IVD Configurations'
+        }
+      },
+      {
+        id: 'ivd-qpcr',
+        category: 'Diagnostics',
+        omicsTag: 'TRANSCRIPTOMICS · RNA',
+        omicsBadgeClass: 'bg-chartreuse-500 text-ink-900',
+        status: 'CE-IVD',
+        visual: 'pcr',
+        name: '6-Channel Multiplex Real-Time qPCR Analyzer',
+        summary: 'High-precision optical thermal cycler with zero-crosstalk LED filters for high-sensitivity infectious disease and oncology biomarker assays.',
+        perfLabel: 'Optical Sensitivity',
+        perfPct: 98,
+        specs: {
+          'Sample Capacity': '96-Well & 384-Well Interchangeable',
+          'Optical Channels': '6 Multiplex Fluorescence Channels',
+          'Ramp Rate': 'Up to 6.5 °C / sec',
+          'Dynamic Range': '10 Logs Linear Detection',
+          'Regulatory': 'CE-IVD / ISO 13485 Certified'
+        }
+      },
+      {
+        id: 'ivd-dpcr',
+        category: 'Diagnostics',
+        omicsTag: 'CLINICAL MULTI-OMICS',
+        omicsBadgeClass: 'bg-ink-900 text-chartreuse-500',
+        status: 'Ultra-Sensitive',
+        visual: 'pcr',
+        name: 'Nanoplate Digital PCR (dPCR) Platform',
+        summary: 'Absolute nucleic acid quantification without standard curves—ideal for liquid biopsy ctDNA mutation tracking and MRD monitoring.',
+        perfLabel: 'Mutation LoD (0.01% VAF)',
+        perfPct: 95,
+        specs: {
+          'Partitions / Well': '26,000 Microfluidic Nano-Partitions',
+          'Multiplexing': '5-Color Optical Detection',
+          'Time to Result': '< 2 Hours Sample-to-Data',
+          'Sensitivity': '0.01% Variant Allele Frequency',
+          'Applications': 'Liquid Biopsy, CNV, Rare Mutation Detection'
+        }
+      },
+      {
+        id: 'auto-lh',
+        category: 'Automation',
+        omicsTag: 'PROTEOMICS & WORKFLOW',
+        omicsBadgeClass: 'bg-chartreuse-300 text-ink-900',
+        status: 'Walk-Away',
+        visual: 'automation',
+        name: '96-Channel Precision Liquid Handling Workstation',
+        summary: 'Modular robotic deck with capacitive & pressure-based liquid level detection (cLLD/pLLD) for zero-error NGS library prep and normalization.',
+        perfLabel: 'Pipetting Precision (CV)',
+        perfPct: 99,
+        specs: {
+          'Volume Range': '0.5 µL – 1,000 µL Multi-Channel',
+          'Precision (CV)': '< 0.8% at 10 µL',
+          'Deck Positions': '24 ANSI/SLAS Standard Positions',
+          'Sensing': 'Real-Time Clot, Bubble & Foam Detection',
+          'Integration': 'LIMS API & On-Deck Thermal Cyclers'
+        }
+      },
+      {
+        id: 'cons-kits',
+        category: 'Consumables',
+        omicsTag: 'LIBRARY PREP CHEMISTRY',
+        omicsBadgeClass: 'bg-mineral-800 text-chartreuse-500',
+        status: 'Cold-Chain',
+        visual: 'consumables',
+        name: 'Enzymatic Library Prep & Magnetic Bead Kits',
+        summary: 'Automation-friendly DNA/RNA library preparation chemistries, unique dual indices (UDIs), and high-recovery SPRI purification beads.',
+        perfLabel: 'Conversion Efficiency',
+        perfPct: 94,
+        specs: {
+          'Input Range': '1 ng – 500 ng (FFPE & cfDNA Ready)',
+          'Workflow Time': '< 2.5 Hours Single-Tube Protocol',
+          'Indexing': '384 Unique Dual Indices (UDI)',
+          'Format': '96-Reaction & Pre-Aliquoted Plates',
+          'Quality Control': 'Lot-to-Lot Functional NGS Verified'
+        }
+      }
+    ];
+
+    const MARQUEE_OEMS = [
+      { name: 'HelixCore Genomics', domain: 'High-Throughput NGS' },
+      { name: 'BioStrata Diagnostics', domain: 'CE-IVD Multiplex PCR' },
+      { name: 'Kinetix Robotics', domain: 'Liquid Handling Automation' },
+      { name: 'VectaOmics Spatial', domain: 'Spatial Transcriptomics' },
+      { name: 'Quantis Digital Bio', domain: 'Nanoplate Digital PCR' },
+      { name: 'Aether Reagents', domain: 'Library Prep & Enzymes' },
+      { name: 'CellForge Microfluidics', domain: 'Single-Cell Partitioning' },
+      { name: 'ClariSeq Compute', domain: 'Clinical Bioinformatics' }
+    ];
+
+    const PARTNER_MATRIX = [
+      {
+        domain: 'Sequencing',
+        count: '04 GLOBAL OEMS',
+        title: 'Next-Gen Sequencing',
+        desc: 'Short-read, long-read, and spatial biology platforms spanning benchtop clinical systems to production-scale sequencers.',
+        tags: ['WGS', 'Exome', 'Spatial']
+      },
+      {
+        domain: 'IVD',
+        count: '05 GLOBAL OEMS',
+        title: 'Molecular Diagnostics',
+        desc: 'CE-IVD multiplex qPCR analyzers, digital PCR instruments, and accredited oncology & infectious disease panels.',
+        tags: ['CE-IVD', 'qPCR', 'dPCR']
+      },
+      {
+        domain: 'Automation',
+        count: '03 GLOBAL OEMS',
+        title: 'Lab Robotics & Extraction',
+        desc: 'Walk-away liquid handlers, automated nucleic acid extractors, and integrated LIMS-connected robotic workcells.',
+        tags: ['96-Ch', 'cLLD', 'Extraction']
+      },
+      {
+        domain: 'Consumables',
+        count: '06 GLOBAL OEMS',
+        title: 'Chemistries & Consumables',
+        desc: 'Cold-chain validated library prep reagents, magnetic purification beads, barrier tips, and optical PCR plastics.',
+        tags: ['UDIs', 'SPRI Beads', 'Tips']
+      }
+    ];
+
+    const APPLICATIONS = {
+      oncology: {
+        title: 'Clinical Oncology & Liquid Biopsy',
+        desc: 'Comprehensive genomic profiling (CGP) and ultra-sensitive ctDNA tracking from FFPE tissue or peripheral blood to guide targeted therapy selection.',
+        metrics: [
+          { val: '500+', label: 'Cancer Genes' },
+          { val: '0.05%', label: 'ctDNA LoD' },
+          { val: '72h', label: 'Turnaround' }
+        ],
+        stages: [
+          { num: '01', name: 'cfDNA / FFPE Extraction', detail: 'Automated magnetic-bead isolation with QC quantification.' },
+          { num: '02', name: 'Hybrid-Capture Prep', detail: 'Walk-away 96-channel enzymatic fragmentation & UMI ligation.' },
+          { num: '03', name: 'Deep NGS Sequencing', detail: 'High-depth Q30+ sequencing for somatic SNVs, indels, TMB & MSI.' },
+          { num: '04', name: 'Clinical Reporting', detail: 'Tiered AMP/ASCO/CAP variant interpretation & therapy matching.' }
+        ]
+      },
+      infectious: {
+        title: 'Infectious Disease & Pathogen Surveillance',
+        desc: 'Rapid multiplex syndromic panels and whole-genome viral/bacterial sequencing for hospital infection control and antimicrobial resistance (AMR) tracking.',
+        metrics: [
+          { val: '<90m', label: 'qPCR Result' },
+          { val: '24+', label: 'Multiplex Targets' },
+          { val: '99.4%', label: 'Concordance' }
+        ],
+        stages: [
+          { num: '01', name: 'Sample Inactivation', detail: 'High-throughput viral RNA/DNA extraction with internal controls.' },
+          { num: '02', name: 'Multiplex Assay Setup', detail: 'Automated master-mix dispensing for zero cross-contamination.' },
+          { num: '03', name: 'qPCR / Metagenomic NGS', detail: 'Real-time Ct detection or unbiased pathogen genome assembly.' },
+          { num: '04', name: 'AMR & Outbreak Call', detail: 'Automated lineage typing and resistance gene profiling.' }
+        ]
+      },
+      translational: {
+        title: 'Translational & Single-Cell Genomics',
+        desc: 'Multi-omic discovery combining single-cell RNA-seq, spatial transcriptomics, and epigenomics for biopharma target discovery and biomarker validation.',
+        metrics: [
+          { val: '100K', label: 'Cells / Run' },
+          { val: '10µm', label: 'Spatial Res.' },
+          { val: '3.2x', label: 'Faster Prep' }
+        ],
+        stages: [
+          { num: '01', name: 'Single-Cell Partitioning', detail: 'Microfluidic barcoding of nuclei, live cells, or FFPE sections.' },
+          { num: '02', name: 'Multi-Omic Library', detail: 'Parallel transcriptome, surface protein, and ATAC library prep.' },
+          { num: '03', name: 'Ultra-High Throughput', detail: 'Patterned flow-cell sequencing at optimal cost per gigabase.' },
+          { num: '04', name: 'Cell Atlas Analytics', detail: 'GPU-accelerated clustering, pathway, and spatial mapping.' }
+        ]
+      },
+      healthcare: {
+        title: 'Precision Healthcare & Accredited IVD',
+        desc: 'End-to-end turnkey molecular diagnostics laboratories built to ISO 15189 and NABL/CAP standards with full IQ/OQ/PQ validation and LIMS connectivity.',
+        metrics: [
+          { val: '99.8%', label: 'Uptime SLA' },
+          { val: 'ISO', label: '15189 Ready' },
+          { val: '<4h', label: 'FAS Support' }
+        ],
+        stages: [
+          { num: '01', name: 'Lab Architecture', detail: 'Unidirectional pre-PCR to post-PCR workflow engineering.' },
+          { num: '02', name: 'IQ / OQ / PQ Validation', detail: 'Documented instrument qualification and analytical verification.' },
+          { num: '03', name: 'LIMS Integration', detail: 'Bi-directional barcode tracking from accessioning to sign-out.' },
+          { num: '04', name: 'Preventive Lifecycle', detail: 'Scheduled calibration, cold-chain supply, and 24/7 service SLAs.' }
+        ]
+      }
+    };
+
+    const RESOURCES = [
+      {
+        id: 'ds-ngs-q40',
+        category: 'Datasheets',
+        readTime: '6 MIN READ',
+        date: 'NOV 2026',
+        title: 'NovaSeq-Class Dual Flow-Cell Platform Technical Specifications',
+        summary: 'Complete optical architecture, throughput benchmarks, Q30/Q40 accuracy profiles, and facility requirements for high-volume genomics cores.',
+        highlights: [
+          'Sustained >94% Q30 base quality across 2×150 bp paired-end runs.',
+          'Dual independent flow-cell bays allow staggered clinical and research scheduling.',
+          'Integrated on-board secondary analysis reduces FASTQ-to-VCF latency by 65%.'
+        ]
+      },
+      {
+        id: 'an-ctdna-dpcr',
+        category: 'Application Notes',
+        readTime: '8 MIN READ',
+        date: 'OCT 2026',
+        title: 'Ultra-Sensitive EGFR & KRAS Tracking via Nanoplate Digital PCR',
+        summary: 'Analytical validation protocol demonstrating 0.01% VAF detection in liquid biopsy plasma samples without external standard curves.',
+        highlights: [
+          '26,000 microfluidic partitions deliver Poisson-calibrated absolute quantification.',
+          '5-channel multiplexing consolidates hotspot panels into a single reaction well.',
+          'Complete sample-to-result workflow achieved in under 110 minutes.'
+        ]
+      },
+      {
+        id: 'wp-auto-ngs',
+        category: 'Whitepapers',
+        readTime: '12 MIN READ',
+        date: 'SEP 2026',
+        title: 'Eliminating Library Prep Bottlenecks with Pressure-Monitored Robotics',
+        summary: 'How capacitive and pressure-based liquid level detection (cLLD/pLLD) improves NGS reproducibility and cuts reagent dead volume by 30%.',
+        highlights: [
+          'Real-time aspiration pressure curves flag micro-clots and air bubbles automatically.',
+          'Walk-away 96-sample library preparation reduces hands-on technician time by 78%.',
+          'Full audit trail export for ISO 15189 and CAP clinical laboratory compliance.'
+        ]
+      },
+      {
+        id: 'ds-qpcr-ivd',
+        category: 'Datasheets',
+        readTime: '5 MIN READ',
+        date: 'AUG 2026',
+        title: '6-Channel CE-IVD Multiplex qPCR System Overview',
+        summary: 'Thermal uniformity profiles, optical crosstalk calibration data, and validated syndromic respiratory & oncology assay menus.',
+        highlights: [
+          '±0.1 °C block uniformity ensures consistent Ct values across all 96 wells.',
+          'Zero-maintenance solid-state LED excitation across FAM, VIC, ROX, Cy5, and Cy5.5.',
+          '21 CFR Part 11 compliant software suite with role-based electronic signatures.'
+        ]
+      },
+      {
+        id: 'an-ffpe-rna',
+        category: 'Application Notes',
+        readTime: '7 MIN READ',
+        date: 'JUL 2026',
+        title: 'High-Recovery Enzymatic Library Prep from Degraded FFPE Biopsies',
+        summary: 'Optimized rRNA depletion and single-tube enzymatic chemistry for archival oncology tissue blocks with DV200 < 30%.',
+        highlights: [
+          'Achieves >85% exonic mapping rate from inputs as low as 10 ng total RNA.',
+          '384 Unique Dual Indices (UDIs) eliminate index hopping on patterned flow cells.',
+          'Automation-ready deck scripts validated on 8-channel and 96-channel handlers.'
+        ]
+      },
+      {
+        id: 'upd-iso-hub',
+        category: 'Updates',
+        readTime: '4 MIN READ',
+        date: 'DEC 2026',
+        title: 'Oxyomics Expands Cold-Chain Reagent Hub & FAS Center in Bengaluru',
+        summary: 'New -20°C / -80°C validated logistics facility and PhD-staffed demo laboratory accelerate regional delivery and assay training.',
+        highlights: [
+          'Guaranteed 24-hour cold-chain dispatch across major Indian and APAC research corridors.',
+          'Dedicated hands-on training suites for NGS, dPCR, and automated liquid handling.',
+          'Expanded local spare-parts inventory supporting <4-hour field service response.'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. TOAST NOTIFICATION UTILITY
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msg = document.getElementById('toast-msg');
+      if (!toast || !msg) return;
+      msg.textContent = message;
+      toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 3200);
+    }
+
+    // =========================================================================
+    // 3. 60FPS BRAND GRAPHIC LANGUAGE: LUMINOUS PARTICLE DOT-WAVE HERO CANVAS
+    // =========================================================================
+    function initHeroCanvas() {
+      const canvas = document.getElementById('hero-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let w = 0, h = 0;
+      let t = 0;
+      const mouse = { x: 0.5, y: 0.5 };
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const parent = canvas.parentElement;
+        w = parent ? parent.clientWidth : window.innerWidth;
+        h = parent ? parent.clientHeight : window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+
+      const heroSection = document.getElementById('home');
+      if (heroSection) {
+        heroSection.addEventListener('mousemove', (e) => {
+          const rect = heroSection.getBoundingClientRect();
+          mouse.x = (e.clientX - rect.left) / Math.max(1, rect.width);
+          mouse.y = (e.clientY - rect.top) / Math.max(1, rect.height);
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        const cols = Math.min(54, Math.max(26, Math.floor(w / 28)));
+        const rows = 14;
+        const mouseTilt = (mouse.y - 0.5) * 45;
+
+        for (let r = 0; r < rows; r++) {
+          const v = r / (rows - 1);
+          for (let c = 0; c < cols; c++) {
+            const u = c / (cols - 1);
+            const x = u * (w + 80) - 40;
+            const wave1 = Math.sin(u * 4.4 + t * 0.9 + v * 1.8) * (46 + v * 28);
+            const wave2 = Math.cos(u * 2.6 - t * 0.6 + v * 2.2) * 26;
+            const y = h * (0.28 + v * 0.52) + wave1 + wave2 + (u - 0.5) * mouseTilt;
+
+            const depth = 0.35 + 0.65 * Math.sin(v * Math.PI);
+            const radius = (1.1 + depth * 1.7) * (0.75 + 0.35 * Math.sin(u * 6 + t));
+
+            const limeMix = Math.max(0, Math.min(1, (u * 0.85) + (1 - v) * 0.3 - 0.2));
+            const red = Math.round(22 + (198 - 22) * limeMix);
+            const green = Math.round(151 + (243 - 151) * limeMix);
+            const blue = Math.round(138 + (61 - 138) * limeMix);
+            const alpha = (0.16 + depth * 0.52) * (0.6 + 0.4 * Math.sin(u * Math.PI));
+
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${red}, ${green}, ${blue}, ${alpha.toFixed(2)})`;
+            ctx.fill();
+          }
+        }
+
+        if (!reducedMotion) {
+          t += 0.014;
+          requestAnimationFrame(draw);
+        }
+      }
+      draw();
+    }
+
+    // =========================================================================
+    // 4. 60FPS HARDWARE-GRADE TELEMETRY MONITOR (NGS / IVD / AUTO)
+    // =========================================================================
+    let telemetryMode = 'ngs';
+    function initTelemetryCanvas() {
+      const wrap = document.getElementById('telemetry-canvas-wrap');
+      const canvas = document.getElementById('telemetry-canvas');
+      if (!wrap || !canvas) return;
+      const ctx = canvas.getContext('2d');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let w = 420, h = 208;
+      let isPaused = reducedMotion;
+      let needsRedraw = true;
+      let lastTime = performance.now();
+
+      function drawRoundedRect(x, y, rw, rh, r) {
+        ctx.beginPath();
+        if (typeof ctx.roundRect === 'function') {
+          ctx.roundRect(x, y, rw, rh, r);
+        } else {
+          ctx.moveTo(x + r, y);
+          ctx.lineTo(x + rw - r, y);
+          ctx.quadraticCurveTo(x + rw, y, x + rw, y + r);
+          ctx.lineTo(x + rw, y + rh - r);
+          ctx.quadraticCurveTo(x + rw, y + rh, x + rw - r, y + rh);
+          ctx.lineTo(x + r, y + rh);
+          ctx.quadraticCurveTo(x, y + rh, x, y + rh - r);
+          ctx.lineTo(x, y + r);
+          ctx.quadraticCurveTo(x, y, x + r, y);
+          ctx.closePath();
+        }
+      }
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = Math.max(260, wrap.clientWidth);
+        h = Math.max(180, wrap.clientHeight);
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        needsRedraw = true;
+      }
+
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(resize).observe(wrap);
+      } else {
+        window.addEventListener('resize', resize);
+      }
+      resize();
+
+      // MODE 1: NGS 4-Channel Electropherogram
+      const BASES = [
+        { key: 'A', color: '#C6F33D', fill: 'rgba(198,243,61,0.14)' },
+        { key: 'G', color: '#16978A', fill: 'rgba(22,151,138,0.16)' },
+        { key: 'C', color: '#38BDF8', fill: 'rgba(56,189,248,0.13)' },
+        { key: 'T', color: '#F59E0B', fill: 'rgba(245,158,11,0.13)' }
+      ];
+      const PEAK_SPACING = 24;
+      let ngsScroll = 0;
+      let ngsBasePos = 100;
+      let ngsCycle = 142;
+      const ngsPeaks = [];
+
+      function spawnNgsPeak(xPos) {
+        const base = BASES[Math.floor(Math.random() * 4)];
+        ngsPeaks.push({
+          x: xPos,
+          pos: ++ngsBasePos,
+          base,
+          amp: 0.48 + Math.random() * 0.44,
+          sigma: 4.3 + Math.random() * 1.1,
+          phred: 35 + Math.floor(Math.random() * 8),
+          flashed: 0
+        });
+      }
+      for (let x = 20; x < 540; x += PEAK_SPACING) spawnNgsPeak(x);
+
+      function drawNgsMode(dt) {
+        const padL = 32, padR = 10, padT = 32, padB = 20;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+        const baseY = padT + plotH;
+        const gateX = padL + plotW * 0.72;
+
+        const speed = 36 * dt;
+        ngsScroll += speed;
+        for (let i = 0; i < ngsPeaks.length; i++) {
+          ngsPeaks[i].x -= speed;
+          if (Math.abs(ngsPeaks[i].x - gateX) < 6) ngsPeaks[i].flashed = 1;
+          else ngsPeaks[i].flashed = Math.max(0, ngsPeaks[i].flashed - dt * 2.5);
+        }
+        while (ngsPeaks.length && ngsPeaks[0].x < padL - 40) ngsPeaks.shift();
+        while (!ngsPeaks.length || ngsPeaks[ngsPeaks.length - 1].x < w + 40) {
+          const lastX = ngsPeaks.length ? ngsPeaks[ngsPeaks.length - 1].x : padL;
+          spawnNgsPeak(lastX + PEAK_SPACING);
+        }
+
+        ctx.save();
+        ctx.font = '9px "JetBrains Mono", monospace';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        const yLabels = ['6k', '4k', '2k', '0'];
+        for (let i = 0; i < 4; i++) {
+          const gy = padT + (plotH * i) / 3;
+          ctx.strokeStyle = 'rgba(22, 151, 138, 0.16)';
+          ctx.lineWidth = 1;
+          ctx.setLineDash([3, 4]);
+          ctx.beginPath();
+          ctx.moveTo(padL, gy);
+          ctx.lineTo(w - padR, gy);
+          ctx.stroke();
+          ctx.fillStyle = 'rgba(246, 244, 238, 0.45)';
+          ctx.fillText(yLabels[i], padL - 5, gy);
+        }
+        ctx.setLineDash([]);
+        ctx.fillStyle = 'rgba(246, 244, 238, 0.35)';
+        ctx.fillText('RFU', padL - 5, padT - 12);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(padL, padT, plotW, plotH + 2);
+        ctx.clip();
+
+        BASES.forEach((channel, chIdx) => {
+          ctx.beginPath();
+          ctx.moveTo(padL, baseY);
+          for (let px = padL; px <= w - padR; px += 2) {
+            let val = 0;
+            for (let k = 0; k < ngsPeaks.length; k++) {
+              const p = ngsPeaks[k];
+              if (p.base.key !== channel.key) continue;
+              const dx = px - p.x;
+              if (Math.abs(dx) > 26) continue;
+              val += p.amp * Math.exp(-(dx * dx) / (2 * p.sigma * p.sigma));
+            }
+            const jitter = (Math.sin(px * 0.65 + ngsScroll * 0.2 + chIdx * 2.1) * 0.012) + 0.018;
+            const y = baseY - Math.min(0.96, val + jitter) * (plotH - 6);
+            ctx.lineTo(px, y);
+          }
+          ctx.lineTo(w - padR, baseY);
+          ctx.closePath();
+          ctx.fillStyle = channel.fill;
+          ctx.fill();
+
+          ctx.beginPath();
+          for (let px = padL; px <= w - padR; px += 2) {
+            let val = 0;
+            for (let k = 0; k < ngsPeaks.length; k++) {
+              const p = ngsPeaks[k];
+              if (p.base.key !== channel.key) continue;
+              const dx = px - p.x;
+              if (Math.abs(dx) > 26) continue;
+              val += p.amp * Math.exp(-(dx * dx) / (2 * p.sigma * p.sigma));
+            }
+            const jitter = (Math.sin(px * 0.65 + ngsScroll * 0.2 + chIdx * 2.1) * 0.012) + 0.018;
+            const y = baseY - Math.min(0.96, val + jitter) * (plotH - 6);
+            px === padL ? ctx.moveTo(px, y) : ctx.lineTo(px, y);
+          }
+          ctx.strokeStyle = channel.color;
+          ctx.lineWidth = 1.65;
+          ctx.stroke();
+        });
+
+        const gateGrad = ctx.createLinearGradient(gateX - 18, 0, gateX + 18, 0);
+        gateGrad.addColorStop(0, 'rgba(198, 243, 61, 0)');
+        gateGrad.addColorStop(0.5, 'rgba(198, 243, 61, 0.14)');
+        gateGrad.addColorStop(1, 'rgba(198, 243, 61, 0)');
+        ctx.fillStyle = gateGrad;
+        ctx.fillRect(gateX - 18, padT, 36, plotH);
+
+        ctx.beginPath();
+        ctx.moveTo(gateX, padT);
+        ctx.lineTo(gateX, baseY);
+        ctx.strokeStyle = 'rgba(198, 243, 61, 0.85)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.textAlign = 'center';
+        for (let k = 0; k < ngsPeaks.length; k++) {
+          const p = ngsPeaks[k];
+          if (p.x < padL + 6 || p.x > w - padR - 6) continue;
+
+          const barH = ((p.phred - 25) / 20) * 10;
+          ctx.fillStyle = p.flashed > 0.1 ? '#C6F33D' : 'rgba(22, 151, 138, 0.55)';
+          ctx.fillRect(p.x - 3, padT - 12 - barH, 6, barH);
+
+          ctx.font = p.flashed > 0.2 ? 'bold 11px "JetBrains Mono", monospace' : 'bold 10px "JetBrains Mono", monospace';
+          ctx.fillStyle = p.flashed > 0.2 ? '#FFFFFF' : p.base.color;
+          if (p.flashed > 0.2) {
+            ctx.shadowColor = p.base.color;
+            ctx.shadowBlur = 8;
+          }
+          ctx.fillText(p.base.key, p.x, padT - 20);
+          ctx.shadowBlur = 0;
+
+          if (p.pos % 4 === 0) {
+            ctx.font = '8.5px "JetBrains Mono", monospace';
+            ctx.fillStyle = 'rgba(246, 244, 238, 0.45)';
+            ctx.fillText(String(p.pos), p.x, h - 7);
+          }
+        }
+        ctx.restore();
+      }
+
+      // MODE 2: IVD Multiplex qPCR
+      let ivdCycle = 1;
+      let ivdHold = 0;
+      const IVD_CHANNELS = [
+        { name: 'FAM', ct: 18.4, plateau: 3.65, slope: 0.56, color: '#C6F33D' },
+        { name: 'VIC', ct: 23.2, plateau: 3.05, slope: 0.52, color: '#16978A' },
+        { name: 'ROX', ct: 27.1, plateau: 2.35, slope: 0.48, color: '#38BDF8' },
+        { name: 'NTC', ct: null, plateau: 0.08, slope: 0.1, color: 'rgba(246,244,238,0.38)' }
+      ];
+      const THRESHOLD_RN = 0.65;
+
+      function qpcrVal(ch, c) {
+        if (!ch.ct) return 0.05 + Math.sin(c * 1.9) * 0.025;
+        return 0.04 + ch.plateau / (1 + Math.exp(-ch.slope * (c - ch.ct - 2.6)));
+      }
+
+      function drawIvdMode(dt) {
+        const padL = 36, padR = 12, padT = 16, padB = 24;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+        const maxCyc = 45;
+        const maxRn = 4.0;
+
+        if (ivdCycle < maxCyc) {
+          ivdCycle = Math.min(maxCyc, ivdCycle + dt * 6.5);
+        } else {
+          ivdHold += dt;
+          if (ivdHold > 2.4) {
+            ivdCycle = 1;
+            ivdHold = 0;
+          }
+        }
+
+        const toX = (c) => padL + (c / maxCyc) * plotW;
+        const toY = (rn) => padT + plotH - (rn / maxRn) * plotH;
+
+        ctx.save();
+        ctx.font = '9px "JetBrains Mono", monospace';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        for (let rn = 0; rn <= 4; rn += 1) {
+          const gy = toY(rn);
+          ctx.strokeStyle = 'rgba(22, 151, 138, 0.16)';
+          ctx.lineWidth = 1;
+          ctx.setLineDash([3, 4]);
+          ctx.beginPath();
+          ctx.moveTo(padL, gy);
+          ctx.lineTo(w - padR, gy);
+          ctx.stroke();
+          ctx.fillStyle = 'rgba(246, 244, 238, 0.45)';
+          ctx.fillText(rn.toFixed(1), padL - 5, gy);
+        }
+        ctx.setLineDash([]);
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        for (let c = 0; c <= 45; c += 9) {
+          const gx = toX(c);
+          ctx.fillStyle = 'rgba(246, 244, 238, 0.45)';
+          ctx.fillText(String(c), gx, padT + plotH + 7);
+        }
+
+        const thY = toY(THRESHOLD_RN);
+        ctx.save();
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = 'rgba(198, 243, 61, 0.72)';
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.moveTo(padL, thY);
+        ctx.lineTo(w - padR, thY);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = 'rgba(198, 243, 61, 0.85)';
+        ctx.fillText('ΔRn THRESHOLD', w - padR - 2, thY - 10);
+
+        IVD_CHANNELS.forEach((ch) => {
+          ctx.beginPath();
+          for (let c = 0; c <= ivdCycle; c += 0.4) {
+            const x = toX(c);
+            const y = toY(qpcrVal(ch, c));
+            c === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = ch.color;
+          ctx.lineWidth = ch.ct ? 2.1 : 1.3;
+          ctx.stroke();
+
+          const tipX = toX(ivdCycle);
+          const tipY = toY(qpcrVal(ch, ivdCycle));
+          if (ch.ct) {
+            ctx.beginPath();
+            ctx.arc(tipX, tipY, 3.2, 0, Math.PI * 2);
+            ctx.fillStyle = ch.color;
+            ctx.shadowColor = ch.color;
+            ctx.shadowBlur = 8;
+            ctx.fill();
+            ctx.shadowBlur = 0;
+          }
+
+          if (ch.ct && ivdCycle >= ch.ct) {
+            const cx = toX(ch.ct);
+            ctx.beginPath();
+            ctx.arc(cx, thY, 3.6, 0, Math.PI * 2);
+            ctx.fillStyle = '#041413';
+            ctx.fill();
+            ctx.lineWidth = 1.8;
+            ctx.strokeStyle = ch.color;
+            ctx.stroke();
+
+            ctx.font = 'bold 8.5px "JetBrains Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = ch.color;
+            ctx.fillText(`Ct ${ch.ct}`, cx, thY + 9);
+          }
+        });
+
+        if (ivdCycle >= maxCyc - 0.5) {
+          ctx.fillStyle = 'rgba(13, 20, 24, 0.92)';
+          ctx.strokeStyle = '#C6F33D';
+          ctx.lineWidth = 1;
+          drawRoundedRect(padL + 8, padT + 6, 146, 22, 6);
+          ctx.fill();
+          ctx.stroke();
+          ctx.font = 'bold 9.5px "JetBrains Mono", monospace';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = '#C6F33D';
+          ctx.fillText('CALL: DETECTED / VALID', padL + 15, padT + 17);
+        }
+        ctx.restore();
+      }
+
+      // MODE 3: AUTO Pressure-Based Pipetting + 8-Channel Live Array
+      let autoPhase = 0;
+      const autoHistory = new Array(140).fill(0);
+
+      function getPipetteState(p) {
+        if (p < 0.14) return { pa: 0, vol: 0, label: 'APPROACH' };
+        if (p < 0.20) {
+          const u = (p - 0.14) / 0.06;
+          return { pa: Math.sin(u * Math.PI) * 320, vol: 0, label: 'cLLD DETECT' };
+        }
+        if (p < 0.48) {
+          const u = (p - 0.20) / 0.28;
+          return { pa: -Math.sin(u * Math.PI) * 620, vol: u * 50.0, label: 'ASPIRATE' };
+        }
+        if (p < 0.62) return { pa: -45, vol: 50.0, label: 'AIR-GAP HOLD' };
+        if (p < 0.84) {
+          const u = (p - 0.62) / 0.22;
+          return { pa: Math.sin(u * Math.PI) * 680, vol: (1 - u) * 50.0, label: 'DISPENSE' };
+        }
+        const u = (p - 0.84) / 0.16;
+        return { pa: Math.sin(u * Math.PI) * 180, vol: 0, label: 'BLOW-OUT' };
+      }
+
+      function drawAutoMode(dt) {
+        autoPhase = (autoPhase + dt * 0.22) % 1;
+        const st = getPipetteState(autoPhase);
+        const noisyPa = st.pa + (Math.random() - 0.5) * 16;
+        autoHistory.push(noisyPa);
+        if (autoHistory.length > 140) autoHistory.shift();
+
+        const splitX = Math.floor(w * 0.66);
+        const padL = 34, padT = 18, padB = 22;
+        const leftW = splitX - padL - 10;
+        const plotH = h - padT - padB;
+        const zeroY = padT + plotH * 0.5;
+        const paToY = (pa) => zeroY - (pa / 850) * (plotH * 0.46);
+
+        ctx.save();
+        ctx.font = '8.5px "JetBrains Mono", monospace';
+        const upperY = paToY(720);
+        const lowerY = paToY(-720);
+        ctx.fillStyle = 'rgba(22, 151, 138, 0.06)';
+        ctx.fillRect(padL, upperY, leftW, lowerY - upperY);
+
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.55)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padL, upperY); ctx.lineTo(padL + leftW, upperY);
+        ctx.moveTo(padL, lowerY); ctx.lineTo(padL + leftW, lowerY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.strokeStyle = 'rgba(22, 151, 138, 0.28)';
+        ctx.beginPath();
+        ctx.moveTo(padL, zeroY);
+        ctx.lineTo(padL + leftW, zeroY);
+        ctx.stroke();
+
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = 'rgba(246, 244, 238, 0.45)';
+        ctx.fillText('+700', padL - 4, upperY);
+        ctx.fillText('0 Pa', padL - 4, zeroY);
+        ctx.fillText('-700', padL - 4, lowerY);
+
+        ctx.beginPath();
+        for (let i = 0; i < autoHistory.length; i++) {
+          const x = padL + (i / (autoHistory.length - 1)) * leftW;
+          const y = paToY(autoHistory[i]);
+          i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = '#C6F33D';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#C6F33D';
+        ctx.font = 'bold 9px "JetBrains Mono", monospace';
+        ctx.fillText(`PHASE: ${st.label}`, padL + 4, padT + 4);
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.8)';
+        ctx.font = '8px "JetBrains Mono", monospace';
+        ctx.fillText('CLOT/BUBBLE CORRIDOR', padL + 4, h - 9);
+
+        const arrX = splitX + 4;
+        const arrW = w - arrX - 6;
+        ctx.strokeStyle = 'rgba(22, 151, 138, 0.28)';
+        ctx.strokeRect(arrX, padT - 4, arrW, plotH + 8);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = 'rgba(246, 244, 238, 0.7)';
+        ctx.font = 'bold 8.5px "JetBrains Mono", monospace';
+        ctx.fillText('8-CH ARRAY', arrX + arrW / 2, padT + 6);
+
+        const colGap = (arrW - 14) / 8;
+        const colTop = padT + 20;
+        const colH = plotH - 36;
+        for (let c = 0; c < 8; c++) {
+          const cx = arrX + 7 + c * colGap + 2;
+          const cw = Math.max(4, colGap - 4);
+          ctx.fillStyle = 'rgba(13, 20, 24, 0.9)';
+          ctx.fillRect(cx, colTop, cw, colH);
+          const fillRatio = Math.max(0, Math.min(1, (st.vol / 50.0) + Math.sin(c * 0.8) * 0.015));
+          const liqH = colH * fillRatio;
+          const grad = ctx.createLinearGradient(0, colTop + colH - liqH, 0, colTop + colH);
+          grad.addColorStop(0, '#C6F33D');
+          grad.addColorStop(1, '#16978A');
+          ctx.fillStyle = grad;
+          ctx.fillRect(cx, colTop + colH - liqH, cw, liqH);
+        }
+
+        ctx.fillStyle = '#C6F33D';
+        ctx.font = 'bold 9.5px "JetBrains Mono", monospace';
+        ctx.fillText(`${st.vol.toFixed(1)} µL`, arrX + arrW / 2, padT + plotH - 4);
+        ctx.restore();
+      }
+
+      setInterval(() => {
+        if (isPaused) return;
+        const subEl = document.getElementById('telemetry-substatus');
+        const metricEl = document.getElementById('telemetry-metric');
+        if (!subEl || !metricEl) return;
+
+        if (telemetryMode === 'ngs') {
+          ngsCycle = (ngsCycle % 300) + 1;
+          const q30 = (94.6 + Math.random() * 0.5).toFixed(1);
+          const depth = 122 + Math.floor(Math.random() * 5);
+          subEl.textContent = `CYC ${String(ngsCycle).padStart(3, '0')}/300 · Q30: ${q30}%`;
+          metricEl.textContent = `DEPTH: ${depth}X · 55.0°C`;
+        } else if (telemetryMode === 'ivd') {
+          const denature = Math.floor(ivdCycle) % 2 === 0;
+          subEl.textContent = `CYC ${Math.floor(ivdCycle)}/45 · ${denature ? '95.0°C DENATURE' : '60.0°C ANNEAL'}`;
+          metricEl.textContent = `ASSAY: MULTIPLEX IVD`;
+        } else {
+          subEl.textContent = `CV < 0.8% · CLOT CHECK: CLEAR`;
+          metricEl.textContent = `VOL: ${getPipetteState(autoPhase).vol.toFixed(1)} µL · 8-CH`;
+        }
+      }, 650);
+
+      function render(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+        if (!isPaused || needsRedraw) {
+          const stepDt = isPaused ? 0 : dt;
+          ctx.clearRect(0, 0, w, h);
+          if (telemetryMode === 'ngs') drawNgsMode(stepDt);
+          else if (telemetryMode === 'ivd') drawIvdMode(stepDt);
+          else drawAutoMode(stepDt);
+          needsRedraw = false;
+        }
+        requestAnimationFrame(render);
+      }
+      requestAnimationFrame(render);
+
+      const pauseBtn = document.getElementById('telemetry-pause-btn');
+      const pingDot = document.getElementById('telemetry-ping');
+      const statusEl = document.getElementById('telemetry-status');
+      const solidDot = pingDot ? pingDot.nextElementSibling : null;
+
+      function syncPauseUI() {
+        pauseBtn.textContent = isPaused ? 'RESUME' : 'PAUSE';
+        pauseBtn.setAttribute('aria-pressed', String(isPaused));
+        pingDot.classList.toggle('animate-ping', !isPaused);
+        if (solidDot) {
+          solidDot.classList.toggle('bg-chartreuse-500', !isPaused);
+          solidDot.classList.toggle('bg-amber-400', isPaused);
+        }
+        if (statusEl) {
+          statusEl.classList.toggle('status-shimmer', !isPaused);
+          if (isPaused) statusEl.textContent = 'STATUS: PAUSED';
+          else statusEl.textContent = modeConfig[telemetryMode].status;
+        }
+      }
+
+      pauseBtn.addEventListener('click', () => {
+        isPaused = !isPaused;
+        syncPauseUI();
+        if (!isPaused) lastTime = performance.now();
+      });
+
+      const modeConfig = {
+        ngs: {
+          badge: 'NGS-Q40',
+          cell: 'FLOW CELL A1-A4',
+          metric: 'DEPTH: 124X · 55.0°C',
+          status: 'STATUS: OPTIMAL',
+          legend: `
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex items-center gap-1 text-chartreuse-500 font-bold"><span class="w-2 h-2 rounded-full bg-[#C6F33D]"></span>A</span>
+              <span class="inline-flex items-center gap-1 text-mineral-500 font-bold"><span class="w-2 h-2 rounded-full bg-[#16978A]"></span>G</span>
+              <span class="inline-flex items-center gap-1 text-sky-400 font-bold"><span class="w-2 h-2 rounded-full bg-[#38BDF8]"></span>C</span>
+              <span class="inline-flex items-center gap-1 text-amber-400 font-bold"><span class="w-2 h-2 rounded-full bg-[#F59E0B]"></span>T</span>
+            </div>
+            <span id="telemetry-substatus" class="text-ivory-100/70">CYC 142/300 · Q30: 94.8%</span>
+          `
+        },
+        ivd: {
+          badge: 'IVD-qPCR',
+          cell: 'BLOCK 96-WELL B2',
+          metric: 'ASSAY: MULTIPLEX IVD',
+          status: 'STATUS: AMPLIFYING',
+          legend: `
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex items-center gap-1 text-chartreuse-500 font-bold"><span class="w-2 h-2 rounded-full bg-[#C6F33D]"></span>FAM</span>
+              <span class="inline-flex items-center gap-1 text-mineral-500 font-bold"><span class="w-2 h-2 rounded-full bg-[#16978A]"></span>VIC</span>
+              <span class="inline-flex items-center gap-1 text-sky-400 font-bold"><span class="w-2 h-2 rounded-full bg-[#38BDF8]"></span>ROX</span>
+              <span class="inline-flex items-center gap-1 text-ivory-100/50 font-bold"><span class="w-2 h-2 rounded-full bg-ivory-100/40"></span>NTC</span>
+            </div>
+            <span id="telemetry-substatus" class="text-ivory-100/70">CYC 01/45 · 95.0°C DENATURE</span>
+          `
+        },
+        auto: {
+          badge: 'AUTO-pLLD',
+          cell: 'DECK POS 04 · 8-CH',
+          metric: 'VOL: 50.0 µL · 8-CH',
+          status: 'STATUS: PIPETTING',
+          legend: `
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex items-center gap-1 text-chartreuse-500 font-bold"><span class="w-2 h-2 rounded-full bg-[#C6F33D]"></span>PRESSURE (Pa)</span>
+              <span class="inline-flex items-center gap-1 text-amber-400 font-bold"><span class="w-2 h-2 rounded-full bg-[#F59E0B]"></span>TOLERANCE</span>
+            </div>
+            <span id="telemetry-substatus" class="text-ivory-100/70">CV &lt; 0.8% · CLOT CHECK: CLEAR</span>
+          `
+        }
+      };
+
+      document.querySelectorAll('.telemetry-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextMode = btn.dataset.mode;
+          if (!modeConfig[nextMode]) return;
+          telemetryMode = nextMode;
+          if (nextMode === 'ivd') {
+            ivdCycle = 1;
+            ivdHold = 0;
+          }
+          needsRedraw = true;
+
+          const cfg = modeConfig[nextMode];
+          document.getElementById('telemetry-badge').textContent = cfg.badge;
+          document.getElementById('telemetry-cell').textContent = cfg.cell;
+          document.getElementById('telemetry-metric').textContent = cfg.metric;
+          document.getElementById('telemetry-status').textContent = isPaused ? 'STATUS: PAUSED' : cfg.status;
+          document.getElementById('telemetry-legend').innerHTML = cfg.legend;
+
+          document.querySelectorAll('.telemetry-mode-btn').forEach((b) => {
+            b.setAttribute('aria-selected', 'false');
+            b.className = 'telemetry-mode-btn rounded-xl bg-ink-950/60 p-2.5 sm:p-3 border border-mineral-600/35 hover:border-mineral-500 transition-all text-center cursor-pointer';
+            b.querySelector('div').className = 'text-ivory-100 font-display font-bold text-sm sm:text-base leading-tight';
+          });
+          btn.setAttribute('aria-selected', 'true');
+          btn.className = 'telemetry-mode-btn rounded-xl bg-ink-950/90 p-2.5 sm:p-3 border-2 border-chartreuse-500 shadow-glow-lime transition-all text-center cursor-pointer';
+          btn.querySelector('div').className = 'text-chartreuse-500 font-display font-bold text-sm sm:text-base leading-tight';
+        });
+      });
+
+      if (isPaused) syncPauseUI();
+
+      // Subtle 3D perspective tilt on hover-capable pointer devices only
+      const card = document.getElementById('telemetry-card');
+      const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (card && canHover && !reducedMotion) {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+      }
+    }
+
+    // =========================================================================
+    // 5. INTERACTIVE CENTRAL DOGMA LOGO STORY (DNA vs. RNA / EXPRESSION)
+    // =========================================================================
+    function initCentralDogmaStory() {
+      const clusterDna = document.getElementById('cluster-dna');
+      const clusterRna = document.getElementById('cluster-rna');
+      const btnDna = document.getElementById('btn-story-dna');
+      const btnRna = document.getElementById('btn-story-rna');
+      if (!clusterDna || !clusterRna || !btnDna || !btnRna) return;
+
+      const badge = document.getElementById('story-pill-badge');
+      const swatch = document.getElementById('story-swatch');
+      const tag = document.getElementById('story-tag');
+      const title = document.getElementById('story-title');
+      const desc = document.getElementById('story-desc');
+      const step1 = document.getElementById('dogma-step-1');
+      const step2 = document.getElementById('dogma-step-2');
+      const step3 = document.getElementById('dogma-step-3');
+
+      function setStoryMode(mode) {
+        if (mode === 'dna') {
+          clusterDna.classList.add('active-dna');
+          clusterDna.classList.remove('dimmed');
+          clusterRna.classList.remove('active-rna');
+          clusterRna.classList.add('dimmed');
+
+          btnDna.className = 'p-3 rounded-xl bg-mineral-800 border-2 border-mineral-500 text-left transition-all cursor-pointer';
+          btnRna.className = 'p-3 rounded-xl bg-ink-950/70 border border-mineral-600/35 hover:border-chartreuse-500/70 text-left transition-all cursor-pointer';
+
+          badge.textContent = 'Active: DNA Foundation';
+          swatch.className = 'w-4 h-4 rounded-md bg-mineral-800 shadow-sm';
+          tag.className = 'font-mono text-xs font-bold uppercase tracking-widest text-mineral-800';
+          tag.textContent = 'Mineral Teal (#0E5B54) · 3 Interconnected Squares';
+          title.textContent = 'The Biological Foundation — Central Dogma & DNA Structure';
+          desc.textContent = 'The three interconnected Mineral Teal nodes represent DNA, genetic information, molecular structure, and the foundational systems of life. They anchor every sequencing and diagnostic architecture Oxyomics delivers.';
+
+          step1.className = 'p-3 rounded-xl bg-mineral-800 text-white transition-all';
+          step1.querySelector('div:last-child').className = 'text-[10px] opacity-80 mt-0.5';
+          step2.className = 'p-3 rounded-xl bg-mist-100 text-ink-900 transition-all';
+          step2.querySelector('div:last-child').className = 'text-[10px] text-stone-500 mt-0.5';
+          step3.className = 'p-3 rounded-xl bg-mist-100 text-ink-900 transition-all';
+          step3.querySelector('div:last-child').className = 'text-[10px] text-stone-500 mt-0.5';
+        } else {
+          clusterRna.classList.add('active-rna');
+          clusterRna.classList.remove('dimmed');
+          clusterDna.classList.remove('active-dna');
+          clusterDna.classList.add('dimmed');
+
+          btnRna.className = 'p-3 rounded-xl bg-mineral-800 border-2 border-chartreuse-500 text-left transition-all cursor-pointer';
+          btnDna.className = 'p-3 rounded-xl bg-ink-950/70 border border-mineral-600/35 hover:border-mineral-500 text-left transition-all cursor-pointer';
+
+          badge.textContent = 'Active: RNA & Expression';
+          swatch.className = 'w-4 h-4 rounded-md bg-chartreuse-500 shadow-sm';
+          tag.className = 'font-mono text-xs font-bold uppercase tracking-widest text-mineral-600';
+          tag.textContent = 'Chartreuse (#C6F33D) · 2 Interconnected Squares';
+          title.textContent = 'Biological Expression — RNA, Transcription & Protein Activity';
+          desc.textContent = 'The two electric Chartreuse nodes symbolize biological expression: RNA transcription, translation, protein activity, and the emergence of actionable clinical and research outcomes.';
+
+          step1.className = 'p-3 rounded-xl bg-mist-100 text-ink-900 transition-all';
+          step1.querySelector('div:last-child').className = 'text-[10px] text-stone-500 mt-0.5';
+          step2.className = 'p-3 rounded-xl bg-chartreuse-500 text-ink-900 transition-all shadow-glow-lime';
+          step2.querySelector('div:last-child').className = 'text-[10px] text-ink-900/75 mt-0.5';
+          step3.className = 'p-3 rounded-xl bg-chartreuse-300 text-ink-900 border border-chartreuse-500 transition-all';
+          step3.querySelector('div:last-child').className = 'text-[10px] text-ink-900/75 mt-0.5';
+        }
+      }
+
+      btnDna.addEventListener('click', () => setStoryMode('dna'));
+      btnRna.addEventListener('click', () => setStoryMode('rna'));
+      clusterDna.addEventListener('click', () => setStoryMode('dna'));
+      clusterRna.addEventListener('click', () => setStoryMode('rna'));
+      [clusterDna, clusterRna].forEach((el, idx) => {
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setStoryMode(idx === 0 ? 'dna' : 'rna');
+          }
+        });
+      });
+    }
+
+    // =========================================================================
+    // 6. FEATURED TECHNOLOGIES + SLIDING FILTER PILL + MODAL
+    // =========================================================================
+    let activeTechBtn = null;
+    function moveTechPill(btn, scrollContainer = false) {
+      if (!btn) return;
+      activeTechBtn = btn;
+      const pill = document.getElementById('tech-pill');
+      if (!pill) return;
+      pill.style.width = `${btn.offsetWidth}px`;
+      pill.style.left = `${btn.offsetLeft}px`;
+
+      // Only scroll the horizontal tab strip itself on explicit user click—never hijack vertical page scroll
+      if (scrollContainer) {
+        const scrollWrap = btn.closest('.overflow-x-auto');
+        if (scrollWrap) {
+          const targetLeft = btn.offsetLeft - (scrollWrap.clientWidth - btn.offsetWidth) / 2;
+          scrollWrap.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+        }
+      }
+    }
+
+    function getTechVisualSVG(type) {
+      if (type === 'sequencer') {
+        return `<svg class="w-full h-24" viewBox="0 0 240 88" fill="none">
+          <rect x="26" y="14" width="188" height="60" rx="10" fill="#072C28" stroke="#16978A" stroke-width="1.5"/>
+          <rect x="38" y="24" width="96" height="40" rx="6" fill="#041A18" stroke="#0E5B54"/>
+          <path d="M46 52 Q64 28, 84 44 T126 36" stroke="#C6F33D" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="146" y="24" width="56" height="14" rx="4" fill="#0E5B54"/>
+          <rect x="146" y="44" width="56" height="20" rx="4" fill="#16978A" fill-opacity="0.25" stroke="#16978A"/>
+          <circle cx="192" cy="31" r="3" fill="#C6F33D"/>
+        </svg>`;
+      }
+      if (type === 'pcr') {
+        return `<svg class="w-full h-24" viewBox="0 0 240 88" fill="none">
+          <rect x="32" y="14" width="176" height="60" rx="10" fill="#072C28" stroke="#16978A" stroke-width="1.5"/>
+          <line x1="48" y1="54" x2="192" y2="54" stroke="#C6F33D" stroke-opacity="0.4" stroke-dasharray="4 4"/>
+          <path d="M48 64 C84 64, 102 62, 122 36 C138 18, 160 22, 192 22" stroke="#C6F33D" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M48 64 C96 64, 118 62, 138 42 C154 26, 170 28, 192 28" stroke="#16978A" stroke-width="2" stroke-linecap="round"/>
+        </svg>`;
+      }
+      if (type === 'automation') {
+        return `<svg class="w-full h-24" viewBox="0 0 240 88" fill="none">
+          <rect x="28" y="16" width="184" height="10" rx="5" fill="#0E5B54" stroke="#16978A"/>
+          <line x1="64" y1="26" x2="64" y2="46" stroke="#16978A" stroke-width="3"/>
+          <line x1="100" y1="26" x2="100" y2="46" stroke="#C6F33D" stroke-width="3"/>
+          <line x1="136" y1="26" x2="136" y2="46" stroke="#16978A" stroke-width="3"/>
+          <line x1="172" y1="26" x2="172" y2="46" stroke="#C6F33D" stroke-width="3"/>
+          <rect x="40" y="60" width="160" height="14" rx="4" fill="#072C28" stroke="#16978A"/>
+        </svg>`;
+      }
+      return `<svg class="w-full h-24" viewBox="0 0 240 88" fill="none">
+        <rect x="46" y="18" width="90" height="54" rx="8" fill="#072C28" stroke="#16978A" stroke-width="1.5"/>
+        <rect x="56" y="28" width="44" height="8" rx="3" fill="#C6F33D"/>
+        <rect x="56" y="42" width="66" height="5" rx="2.5" fill="#16978A" fill-opacity="0.6"/>
+        <rect x="152" y="24" width="38" height="48" rx="8" fill="#0E5B54" stroke="#C6F33D" stroke-width="1.5"/>
+        <rect x="160" y="14" width="22" height="10" rx="3" fill="#16978A"/>
+      </svg>`;
+    }
+
+    function renderTechnologies(filter = 'All') {
+      const grid = document.getElementById('tech-grid');
+      if (!grid) return;
+      const items = filter === 'All' ? TECHNOLOGIES : TECHNOLOGIES.filter((t) => t.category === filter);
+
+      grid.innerHTML = items.map((t) => `
+        <article class="group bg-ivory-50 rounded-3xl p-6 border border-ivory-200 hover:border-mineral-600 shadow-card-soft hover:shadow-glow-teal transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md ${t.omicsBadgeClass}">${t.omicsTag}</span>
+              <span class="font-mono text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white border border-mist-200 text-stone-500">${t.status}</span>
+            </div>
+
+            <div class="rounded-2xl bg-ink-900 p-3 mb-5 border border-mineral-800/40 overflow-hidden">
+              ${getTechVisualSVG(t.visual)}
+            </div>
+
+            <h3 class="font-display text-lg font-semibold text-ink-900 group-hover:text-mineral-800 transition-colors leading-snug mb-2">${t.name}</h3>
+            <p class="text-xs sm:text-sm text-stone-500 leading-relaxed mb-5">${t.summary}</p>
+
+            <div class="mb-5">
+              <div class="flex items-center justify-between font-mono text-[11px] mb-1.5">
+                <span class="text-stone-500">${t.perfLabel}</span>
+                <span class="font-bold text-mineral-800">${t.perfPct}%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-mist-200 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-mineral-800 via-mineral-600 to-chartreuse-500" style="width:${t.perfPct}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 pt-4 border-t border-mist-200">
+            <button type="button" onclick="openTechModal('${t.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-white hover:bg-mist-100 border border-mist-200 text-ink-900 font-display font-semibold text-xs transition-colors cursor-pointer">View Specs</button>
+            <button type="button" onclick="requestQuoteFor('${t.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-mineral-800 hover:bg-mineral-700 text-chartreuse-500 font-display font-bold text-xs transition-colors cursor-pointer">Request Quote</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function jumpToTechFilter(category) {
+      const targetBtn = document.querySelector(`.tech-filter-btn[data-filter="${category}"]`);
+      if (targetBtn) targetBtn.click();
+      const sec = document.getElementById('technologies');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+      showToast(`Filtered technologies: ${category}`);
+    }
+
+    // Modal Helpers with Focus Management
+    let lastFocusedEl = null;
+    function openModal(html) {
+      lastFocusedEl = document.activeElement;
+      const modal = document.getElementById('info-modal');
+      const body = document.getElementById('modal-body');
+      body.innerHTML = html;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      const closeBtn = document.getElementById('modal-close');
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('info-modal');
+      if (!modal || modal.classList.contains('hidden')) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+        lastFocusedEl.focus();
+      }
+    }
+
+    function openTechModal(id) {
+      const item = TECHNOLOGIES.find((t) => t.id === id);
+      if (!item) return;
+      const specRows = Object.entries(item.specs).map(([k, v]) => `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 py-3 border-b border-mist-200 text-sm">
+          <span class="font-mono text-xs uppercase tracking-wider text-stone-500">${k}</span>
+          <span class="font-semibold text-ink-900 sm:text-right">${v}</span>
+        </div>
+      `).join('');
+
+      openModal(`
+        <div class="pr-10">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md ${item.omicsBadgeClass}">${item.omicsTag}</span>
+            <span class="font-mono text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-mist-100 text-stone-500">${item.category} · ${item.status}</span>
+          </div>
+          <h3 class="font-display text-2xl font-bold text-ink-900 mb-2">${item.name}</h3>
+          <p class="text-sm text-stone-500 leading-relaxed mb-6">${item.summary}</p>
+        </div>
+        <div class="bg-ivory-50 rounded-2xl p-5 border border-mist-200 mb-6">
+          <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-mineral-600 mb-2">Technical Specifications</div>
+          ${specRows}
+        </div>
+        <div class="flex flex-wrap items-center justify-end gap-3">
+          <button type="button" onclick="closeModal()" class="px-5 py-2.5 rounded-full bg-mist-100 hover:bg-mist-200 text-ink-900 font-display font-semibold text-xs cursor-pointer">Close</button>
+          <button type="button" onclick="closeModal(); requestQuoteFor('${item.id}');" class="px-6 py-2.5 rounded-full bg-mineral-800 hover:bg-mineral-700 text-chartreuse-500 font-display font-bold text-xs cursor-pointer">Request Technical Quote</button>
+        </div>
+      `);
+    }
+
+    function requestQuoteFor(id) {
+      const item = TECHNOLOGIES.find((t) => t.id === id);
+      if (!item) return;
+      const form = document.getElementById('contact-form');
+      const success = document.getElementById('form-success');
+      if (form && success) {
+        form.classList.remove('hidden');
+        success.classList.add('hidden');
+      }
+      const details = document.getElementById('details');
+      if (details) {
+        details.value = `Requesting technical specifications and commercial quote for: ${item.name} (${item.omicsTag}).`;
+        details.classList.remove('border-rose-500');
+      }
+      const contactSec = document.getElementById('contact');
+      if (contactSec) contactSec.scrollIntoView({ behavior: 'smooth' });
+      const nameInput = document.getElementById('full-name');
+      if (nameInput) setTimeout(() => nameInput.focus({ preventScroll: true }), 450);
+      showToast(`Quote enquiry pre-filled for ${item.name}`);
+    }
+
+    // =========================================================================
+    // 7. OEM MARQUEE & CAPABILITY MATRIX
+    // =========================================================================
+    function initPartners() {
+      const row1 = document.getElementById('marquee-row-1');
+      const row2 = document.getElementById('marquee-row-2');
+      const cardMarkup = (oem) => `
+        <div class="shrink-0 px-5 py-3.5 rounded-2xl bg-ink-900/90 border border-mineral-600/35 hover:border-chartreuse-500/70 transition-colors flex items-center gap-3">
+          <span class="w-2.5 h-2.5 rounded-sm bg-chartreuse-500"></span>
+          <div>
+            <div class="font-display font-semibold text-sm text-white whitespace-nowrap">${oem.name}</div>
+            <div class="font-mono text-[10px] text-ivory-100/60 whitespace-nowrap">${oem.domain}</div>
+          </div>
+        </div>
+      `;
+      if (row1) {
+        const doubled = [...MARQUEE_OEMS, ...MARQUEE_OEMS];
+        row1.innerHTML = doubled.map(cardMarkup).join('');
+      }
+      if (row2) {
+        const reversed = [...MARQUEE_OEMS].reverse();
+        row2.innerHTML = [...reversed, ...reversed].map(cardMarkup).join('');
+      }
+      renderPartnerMatrix('All');
+    }
+
+    function renderPartnerMatrix(domain = 'All') {
+      const container = document.getElementById('partner-matrix');
+      if (!container) return;
+      const list = domain === 'All' ? PARTNER_MATRIX : PARTNER_MATRIX.filter((p) => p.domain === domain);
+      container.innerHTML = list.map((p) => `
+        <div class="spotlight-card rounded-2xl bg-ink-900/85 border border-mineral-600/35 p-6 flex flex-col justify-between">
+          <div class="relative z-10">
+            <span class="font-mono text-[10px] font-bold text-chartreuse-500 uppercase tracking-widest">${p.count}</span>
+            <h4 class="font-display text-lg font-semibold text-white mt-2 mb-2">${p.title}</h4>
+            <p class="text-xs text-ivory-100/70 leading-relaxed mb-4">${p.desc}</p>
+          </div>
+          <div class="relative z-10 flex flex-wrap gap-1.5 pt-3 border-t border-mineral-600/25">
+            ${p.tags.map((tag) => `<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-mineral-800/80 text-ivory-100/90">${tag}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+      bindSpotlights();
+    }
+
+    // =========================================================================
+    // 8. APPLICATIONS — INTERACTIVE 4-STAGE PIPELINE
+    // =========================================================================
+    function renderApplication(key) {
+      const panel = document.getElementById('app-panel');
+      const data = APPLICATIONS[key];
+      if (!panel || !data) return;
+
+      panel.innerHTML = `
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8 mb-8 border-b border-mineral-600/35">
+          <div class="max-w-2xl">
+            <h3 class="font-display text-2xl sm:text-3xl font-semibold text-white mb-2">${data.title}</h3>
+            <p class="text-sm text-ivory-100/75 leading-relaxed">${data.desc}</p>
+          </div>
+          <div class="grid grid-cols-3 gap-3 shrink-0">
+            ${data.metrics.map((m) => `
+              <div class="px-4 py-3 rounded-2xl bg-ink-900 border border-mineral-600/40 text-center">
+                <div class="font-display text-xl sm:text-2xl font-bold text-chartreuse-500">${m.val}</div>
+                <div class="font-mono text-[10px] uppercase tracking-wider text-ivory-100/65 mt-0.5">${m.label}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 relative">
+          ${data.stages.map((s, idx) => `
+            <div class="rounded-2xl bg-ink-900/90 border border-mineral-600/35 p-5 relative">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-md bg-mineral-800 text-chartreuse-500">STAGE ${s.num}</span>
+                <span class="w-2 h-2 rounded-full bg-chartreuse-500"></span>
+              </div>
+              <h4 class="font-display text-base font-semibold text-white mb-1.5">${s.name}</h4>
+              <p class="text-xs text-ivory-100/70 leading-relaxed">${s.detail}</p>
+              ${idx < data.stages.length - 1 ? `
+                <div class="hidden lg:flex absolute -right-3.5 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full bg-mineral-800 border border-chartreuse-500/60 items-center justify-center text-chartreuse-500 pointer-events-none">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+                </div>
+              ` : ''}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. KNOWLEDGE CENTRE (SEARCH + FILTER + PREVIEW + .TXT DOWNLOAD)
+    // =========================================================================
+    let activeResCategory = 'All';
+    function resetResourceFilters() {
+      const searchEl = document.getElementById('resource-search');
+      if (searchEl) searchEl.value = '';
+      activeResCategory = 'All';
+      document.querySelectorAll('.res-filter-btn').forEach((b) => {
+        const isAll = b.dataset.res === 'All';
+        b.className = isAll
+          ? 'res-filter-btn px-4 py-2 rounded-full font-mono text-xs font-bold bg-mineral-800 text-chartreuse-500 transition-all cursor-pointer'
+          : 'res-filter-btn px-4 py-2 rounded-full font-mono text-xs font-bold bg-mist-100 text-ink-700 hover:bg-mist-200 transition-all cursor-pointer';
+      });
+      renderResources();
+    }
+
+    function renderResources() {
+      const grid = document.getElementById('resource-grid');
+      const searchEl = document.getElementById('resource-search');
+      const clearBtn = document.getElementById('resource-search-clear');
+      const countEl = document.getElementById('resource-count');
+      const query = (searchEl?.value || '').trim().toLowerCase();
+      if (!grid) return;
+
+      if (clearBtn) {
+        clearBtn.classList.toggle('hidden', !query);
+        clearBtn.classList.toggle('flex', Boolean(query));
+      }
+
+      const filtered = RESOURCES.filter((r) => {
+        const matchCat = activeResCategory === 'All' || r.category === activeResCategory;
+        const matchText = !query || r.title.toLowerCase().includes(query) || r.summary.toLowerCase().includes(query) || r.category.toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+
+      if (countEl) {
+        countEl.textContent = `Showing ${filtered.length} of ${RESOURCES.length} documents`;
+      }
+
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 px-4 rounded-3xl bg-mist-100 border border-mist-200">
+            <p class="font-display font-semibold text-ink-900 mb-1">No matching technical documents found</p>
+            <p class="text-xs text-stone-500 mb-4">Try clearing your search query or switching categories.</p>
+            <button type="button" onclick="resetResourceFilters()" class="px-5 py-2 rounded-full bg-mineral-800 hover:bg-mineral-700 text-chartreuse-500 font-mono text-xs font-bold transition-colors cursor-pointer">Reset Search &amp; Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((r) => `
+        <article class="bg-ivory-50 rounded-3xl p-6 border border-ivory-200 hover:border-mineral-600 shadow-card-soft transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between font-mono text-[10px] mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-mineral-800 text-chartreuse-500 font-bold uppercase">${r.category}</span>
+              <span class="text-stone-500">${r.date} · ${r.readTime}</span>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-ink-900 leading-snug mb-2">${r.title}</h3>
+            <p class="text-xs sm:text-sm text-stone-500 leading-relaxed mb-5">${r.summary}</p>
+          </div>
+          <div class="flex items-center gap-2.5 pt-4 border-t border-mist-200">
+            <button type="button" onclick="openResourceModal('${r.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-white hover:bg-mist-100 border border-mist-200 text-ink-900 font-display font-semibold text-xs transition-colors cursor-pointer">Preview Brief</button>
+            <button type="button" onclick="downloadResourceBrief('${r.id}')" class="py-2.5 px-4 rounded-xl bg-mineral-800 hover:bg-mineral-700 text-chartreuse-500 font-mono font-bold text-xs transition-colors cursor-pointer" title="Download Technical Brief (.txt)">↓ .TXT</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openResourceModal(id) {
+      const r = RESOURCES.find((item) => item.id === id);
+      if (!r) return;
+      openModal(`
+        <div class="pr-10">
+          <div class="flex items-center gap-2 font-mono text-[10px] mb-3">
+            <span class="px-2.5 py-1 rounded-md bg-mineral-800 text-chartreuse-500 font-bold uppercase">${r.category}</span>
+            <span class="text-stone-500">${r.date} · ${r.readTime}</span>
+          </div>
+          <h3 class="font-display text-2xl font-bold text-ink-900 mb-3">${r.title}</h3>
+          <p class="text-sm text-stone-500 leading-relaxed mb-6">${r.summary}</p>
+        </div>
+        <div class="bg-ivory-50 rounded-2xl p-5 border border-mist-200 mb-6 space-y-3">
+          <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-mineral-600">Key Technical Highlights</div>
+          <ul class="space-y-2 text-sm text-ink-900">
+            ${r.highlights.map((h) => `<li class="flex items-start gap-2.5"><span class="w-2 h-2 rounded-full bg-mineral-600 mt-1.5 shrink-0"></span><span>${h}</span></li>`).join('')}
+          </ul>
+        </div>
+        <div class="flex flex-wrap items-center justify-end gap-3">
+          <button type="button" onclick="closeModal()" class="px-5 py-2.5 rounded-full bg-mist-100 hover:bg-mist-200 text-ink-900 font-display font-semibold text-xs cursor-pointer">Close</button>
+          <button type="button" onclick="downloadResourceBrief('${r.id}')" class="px-6 py-2.5 rounded-full bg-mineral-800 hover:bg-mineral-700 text-chartreuse-500 font-display font-bold text-xs cursor-pointer">Download Technical Brief (.txt)</button>
+        </div>
+      `);
+    }
+
+    function downloadResourceBrief(id) {
+      const r = RESOURCES.find((item) => item.id === id);
+      if (!r) return;
+      const content = [
+        'OXYOMICS LIFE SCIENCES — TECHNICAL BRIEF',
+        '========================================',
+        `Title: ${r.title}`,
+        `Category: ${r.category} | Published: ${r.date}`,
+        '',
+        'SUMMARY',
+        r.summary,
+        '',
+        'KEY HIGHLIGHTS',
+        ...r.highlights.map((h, i) => `${i + 1}. ${h}`),
+        '',
+        'Contact: partnerships@oxyomics.com | sales@oxyomics.com'
+      ].join('\n');
+
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Oxyomics-${r.id}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Downloaded Oxyomics-${r.id}.txt`);
+    }
+
+    // =========================================================================
+    // 10. STREAMLINED CONTACT HUB + NEWSLETTER + SCROLL EFFECTS
+    // =========================================================================
+    function initContactAndNewsletter() {
+      const form = document.getElementById('contact-form');
+      const errorBox = document.getElementById('form-error');
+      const successBox = document.getElementById('form-success');
+      const resetBtn = document.getElementById('reset-form-btn');
+      const fields = form.querySelectorAll('.contact-field');
+
+      fields.forEach((field) => {
+        field.addEventListener('input', () => {
+          field.classList.remove('border-rose-500');
+          field.classList.add('border-mineral-600/40');
+          if (!errorBox.classList.contains('hidden')) {
+            errorBox.classList.add('hidden');
+          }
+        });
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameEl = document.getElementById('full-name');
+        const orgEl = document.getElementById('organization');
+        const emailEl = document.getElementById('email');
+        const detailsEl = document.getElementById('details');
+
+        const name = nameEl.value.trim();
+        const org = orgEl.value.trim();
+        const email = emailEl.value.trim();
+        const details = detailsEl.value.trim();
+        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        const checks = [
+          { el: nameEl, ok: Boolean(name) },
+          { el: orgEl, ok: Boolean(org) },
+          { el: emailEl, ok: emailValid },
+          { el: detailsEl, ok: details.length >= 8 }
+        ];
+
+        let firstBad = null;
+        checks.forEach(({ el, ok }) => {
+          el.classList.toggle('border-rose-500', !ok);
+          el.classList.toggle('border-mineral-600/40', ok);
+          if (!ok && !firstBad) firstBad = el;
+        });
+
+        if (firstBad) {
+          errorBox.textContent = 'Please complete the highlighted fields with a valid work email and at least 8 characters describing your requirements.';
+          errorBox.classList.remove('hidden');
+          firstBad.focus();
+          return;
+        }
+
+        errorBox.classList.add('hidden');
+        const refId = `OXY-${new Date().getFullYear()}-${Math.floor(10000 + Math.random() * 90000)}`;
+        document.getElementById('receipt-summary').textContent = `Thank you, ${name} (${org}). Your Business & Product Enquiry has been routed to our Scientific Advisory Desk.`;
+        document.getElementById('receipt-ref').textContent = `REFERENCE ID: ${refId}`;
+        form.classList.add('hidden');
+        successBox.classList.remove('hidden');
+        showToast(`Enquiry submitted · Ref ${refId}`);
+      });
+
+      resetBtn.addEventListener('click', () => {
+        form.reset();
+        fields.forEach((f) => {
+          f.classList.remove('border-rose-500');
+          f.classList.add('border-mineral-600/40');
+        });
+        successBox.classList.add('hidden');
+        form.classList.remove('hidden');
+      });
+
+      // Newsletter Form
+      const newsForm = document.getElementById('newsletter-form');
+      const newsMsg = document.getElementById('newsletter-msg');
+      const newsInput = document.getElementById('newsletter-email');
+      newsInput.addEventListener('input', () => newsMsg.classList.add('hidden'));
+      newsForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = newsInput.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+          showToast('Please enter a valid email address');
+          newsInput.focus();
+          return;
+        }
+        newsMsg.classList.remove('hidden');
+        newsInput.value = '';
+        showToast('Subscribed to Oxyomics Scientific Briefs');
+      });
+    }
+
+    function bindSpotlights() {
+      document.querySelectorAll('.spotlight-card').forEach((card) => {
+        if (card.dataset.spotlightBound) return;
+        card.dataset.spotlightBound = '1';
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
+      });
+    }
+
+    function initScrollAndMotion() {
+      const progressBar = document.getElementById('scroll-progress');
+      const backToTop = document.getElementById('back-to-top');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sections = Array.from(document.querySelectorAll('main section[id]'));
+
+      function onScroll() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+        if (progressBar) progressBar.style.width = `${pct}%`;
+
+        if (backToTop) {
+          const show = scrollTop > 520;
+          backToTop.classList.toggle('opacity-0', !show);
+          backToTop.classList.toggle('pointer-events-none', !show);
+          backToTop.classList.toggle('translate-y-3', !show);
+        }
+
+        // Scroll-spy active section
+        let activeId = sections[0]?.id || 'home';
+        if (window.innerHeight + scrollTop >= document.documentElement.scrollHeight - 40) {
+          activeId = sections[sections.length - 1]?.id || 'contact';
+        } else {
+          for (const sec of sections) {
+            if (scrollTop >= sec.offsetTop - 140) activeId = sec.id;
+          }
+        }
+        navLinks.forEach((link) => {
+          link.classList.toggle('active-nav', link.dataset.section === activeId);
+        });
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      if (backToTop) {
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      }
+
+      // Reveal on scroll
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+      // Animated KPI Counters
+      const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const target = parseFloat(el.dataset.target || '0');
+          const decimals = parseInt(el.dataset.decimals || '0', 10);
+          const start = performance.now();
+          const duration = 1200;
+          function tick(now) {
+            const p = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = (target * eased).toFixed(decimals);
+            if (p < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+          counterObserver.unobserve(el);
+        });
+      }, { threshold: 0.35 });
+      document.querySelectorAll('.counter').forEach((el) => counterObserver.observe(el));
+
+      // 99.8% Uptime Ring
+      const ring = document.getElementById('uptime-ring');
+      if (ring) {
+        const ringObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            ring.style.strokeDashoffset = (314.16 * (1 - 0.998)).toFixed(2);
+            ringObserver.unobserve(ring);
+          });
+        }, { threshold: 0.4 });
+        ringObserver.observe(ring);
+      }
+
+      // Mobile Navigation Drawer
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      function setMobileMenu(open) {
+        if (!mobileMenu || !menuBtn) return;
+        mobileMenu.classList.toggle('hidden', !open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+        iconOpen.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
+      }
+
+      if (menuBtn) {
+        menuBtn.addEventListener('click', () => {
+          const isClosed = mobileMenu.classList.contains('hidden');
+          setMobileMenu(isClosed);
+        });
+      }
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => setMobileMenu(false));
+      });
+
+      // Escape key closes modal or mobile drawer
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeModal();
+          setMobileMenu(false);
+        }
+      });
+
+      // Modal close button & backdrop
+      const modalClose = document.getElementById('modal-close');
+      const infoModal = document.getElementById('info-modal');
+      if (modalClose) modalClose.addEventListener('click', closeModal);
+      if (infoModal) {
+        infoModal.addEventListener('click', (e) => {
+          if (e.target === infoModal) closeModal();
+        });
+      }
+    }
+
+    // =========================================================================
+    // 11. BOOTSTRAP APPLICATION ON DOM READY
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initHeroCanvas();
+      initTelemetryCanvas();
+      initCentralDogmaStory();
+      initPartners();
+      renderApplication('oncology');
+      renderTechnologies('All');
+      renderResources();
+      initContactAndNewsletter();
+      initScrollAndMotion();
+      bindSpotlights();
+
+      // Technology Filter Tabs + Sliding Pill
+      const techBtns = document.querySelectorAll('.tech-filter-btn');
+      techBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          techBtns.forEach((b) => {
+            b.setAttribute('aria-pressed', 'false');
+            b.classList.remove('text-chartreuse-500');
+            b.classList.add('text-ink-700', 'hover:text-mineral-800');
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.remove('text-ink-700', 'hover:text-mineral-800');
+          btn.classList.add('text-chartreuse-500');
+          moveTechPill(btn, true);
+          renderTechnologies(btn.dataset.filter);
+        });
+      });
+
+      const initialTechBtn = document.querySelector('.tech-filter-btn[data-filter="All"]');
+      moveTechPill(initialTechBtn, false);
+      const filterBar = document.getElementById('tech-filter-bar');
+      if (filterBar && typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(() => moveTechPill(activeTechBtn || initialTechBtn, false)).observe(filterBar);
+      } else {
+        window.addEventListener('resize', () => moveTechPill(activeTechBtn || initialTechBtn, false));
+      }
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => moveTechPill(activeTechBtn || initialTechBtn, false));
+      }
+
+      // Partner Matrix Filters
+      const partnerBtns = document.querySelectorAll('.partner-filter-btn');
+      partnerBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          partnerBtns.forEach((b) => {
+            b.className = 'partner-filter-btn px-4 py-1.5 rounded-full font-mono text-xs font-bold bg-ink-950/70 text-ivory-100 border border-mineral-600/40 hover:border-chartreuse-500 transition-all cursor-pointer';
+          });
+          btn.className = 'partner-filter-btn px-4 py-1.5 rounded-full font-mono text-xs font-bold bg-chartreuse-500 text-ink-900 transition-all cursor-pointer';
+          renderPartnerMatrix(btn.dataset.partner);
+        });
+      });
+
+      // Application Workflow Tabs
+      const appTabs = document.querySelectorAll('.app-tab-btn');
+      appTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          appTabs.forEach((t) => {
+            t.setAttribute('aria-selected', 'false');
+            t.className = 'app-tab-btn text-left p-4 rounded-2xl bg-ink-950/65 text-ivory-100 border border-mineral-600/40 hover:border-chartreuse-500/60 font-display font-semibold transition-all cursor-pointer';
+            t.querySelector('div').className = 'font-mono text-[10px] uppercase tracking-widest text-chartreuse-500 mb-1';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'app-tab-btn text-left p-4 rounded-2xl bg-chartreuse-500 text-ink-900 font-display font-semibold transition-all shadow-glow-lime cursor-pointer';
+          tab.querySelector('div').className = 'font-mono text-[10px] uppercase tracking-widest opacity-80 mb-1';
+          renderApplication(tab.dataset.app);
+        });
+      });
+
+      // Resource Category Filters & Search
+      const resBtns = document.querySelectorAll('.res-filter-btn');
+      resBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeResCategory = btn.dataset.res;
+          resBtns.forEach((b) => {
+            b.className = 'res-filter-btn px-4 py-2 rounded-full font-mono text-xs font-bold bg-mist-100 text-ink-700 hover:bg-mist-200 transition-all cursor-pointer';
+          });
+          btn.className = 'res-filter-btn px-4 py-2 rounded-full font-mono text-xs font-bold bg-mineral-800 text-chartreuse-500 transition-all cursor-pointer';
+          renderResources();
+        });
+      });
+
+      const resSearch = document.getElementById('resource-search');
+      if (resSearch) resSearch.addEventListener('input', renderResources);
+      const resClear = document.getElementById('resource-search-clear');
+      if (resClear) {
+        resClear.addEventListener('click', () => {
+          if (resSearch) {
+            resSearch.value = '';
+            resSearch.focus();
+          }
+          renderResources();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
